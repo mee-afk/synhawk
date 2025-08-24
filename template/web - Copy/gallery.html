@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <jcms:site:seotitle/>
+
+  <!-- Fevicon -->
+  <jcms:site:fevicon/>
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"> -->
+  <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href='https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css'>
+  <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.css'>
+  <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.8.3/css/lightgallery.min.css'>
+  <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.8.3/css/lg-zoom.min.css'>
+  <link rel="stylesheet" href="./assets/css/daterangepicker.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/be-style.css">
+</head>
+
+<body>
+  <!-- navbar -->
+<jcms:module:header/>
+
+  <!-- banner section -->
+  <jcms:module:gallery-bread/>
+  <!-- banner section end -->
+  <!-- article section -->
+
+  <section class="custom-container pt-md-5">
+    <!-- gallery -->
+    <div class="gallery_wrapper container my-5">
+      <div class="button-group filter-button-group d-flex justify-content-center overflow-auto">
+        <button data-filter="*" class="active">Show All</button>
+
+        <jcms:module:gallery-nav/>
+      </div>
+           <div class="image_gallery mt-5">
+        <div class="row gallery_margin" id="lightgallery">
+         <jcms:module:gallery-list/>
+        </div>
+      </div>
+    </div>
+    <!-- gallery end -->
+
+
+  </section>
+
+  <!-- article section end -->
+
+  <!-- footer -->
+  <jcms:module:footer-booking/>
+
+  <!-- footer end -->
+
+  <!-- script -->
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script> -->
+     <script src="assets/js/jquery.min.js"></script>
+     <script src="assets/js/owl.carousel.min.js"></script>
+     <script src="assets/js/swiper-bundle.min.js"></script>
+     <script src="assets/js/bootstrap.bundle.min.js"></script>
+     <script src="assets/js/moment.js"></script>
+<script src="assets/js/jquery.validate.min.js"></script>
+<script src="assets/js/daterangepicker.js"></script>
+     <script src='https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js'></script>
+     <script src='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js'></script>
+     <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js'></script>
+     <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/5.0.0/imagesloaded.min.js'></script>
+     <script src='https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.8.3/lightgallery.min.js'></script>
+     <script src="assets/js/custom.js"></script>
+  <!-- script -->
+  <script>
+    $(document).ready(function () {
+      $(".image_gallery").imagesLoaded(function () {
+        var $grid = $('.image_gallery').isotope({
+          itemSelector: '.element-item',
+          layoutMode: 'fitRows'
+
+        });
+
+        $('.filter-button-group').on('click', 'button', function () {
+          var filterValue = $(this).attr('data-filter');
+          $grid.isotope({ filter: filterValue });
+        });
+      });
+    });
+
+    lightGallery(document.getElementById('lightgallery'), {
+      selector: 'a',
+  controls: true,
+  hideBarsDelay: 0, 
+  mobileSettings: {
+    controls: true,
+  },
+    });
+
+    $(".gallery_wrapper button").on('click', function () {
+      $(".gallery_wrapper button").removeClass("active");
+      $(this).addClass("active");
+    });
+  </Script>
+</body>
+
+</html>

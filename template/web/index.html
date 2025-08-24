@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Template</title>
+    <!-- custom css  -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- bootstrap -->
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css' rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <!-- font awsome -->
+    <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css'>
+    <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css'>
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css'>
+    <link rel="stylesheet"
+      href='https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css'>
+    <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/jquery-ui.min.css'>
+
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href='https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css'/>
+    <style>
+      /* HERO SECTION */
+      .hero .owl-carousel .item,
+      .hero-background {
+        height: 50vh;
+
+        @media (min-width: 1200px) {
+          height: calc(100vh - 73px);
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .overlay {
+          position: static !important;
+          text-align: center;
+          padding: 1.5rem 1rem;
+          margin-bottom: 1rem;
+        }
+
+        .overlay h1 {
+          font-size: 1.8rem !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+
+        #booking-form {
+          position: static !important;
+          transform: none !important;
+          width: 100% !important;
+          margin-top: 1rem;
+        }
+
+        #booking-form .row {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        #booking-form .col-md-3 {
+          border: none !important;
+          padding: 0 1rem !important;
+        }
+
+        .checkin {
+          height: auto !important;
+        }
+      }
+
+
+
+      /* WELCOME SECTION */
+
+      @media (max-width: 768px) {
+        .welcome-section .col-xl-4 {
+          text-align: center;
+        }
+
+        .welcome-section .col-xl-4 h1 {
+          font-size: 1.8rem;
+        }
+
+        .welcome-section img {
+          width: 100% !important;
+          height: auto;
+        }
+
+        .welcome-section .position-relative {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .welcome-section .position-relative img:last-child {
+          position: static !important;
+          margin-top: 1rem;
+          width: 100% !important;
+        }
+      }
+
+
+      /* Responsive adjustments */
+      @media (max-width: 991.98px) {
+        .rooms-section .col-xl-4 {
+          flex: 0 0 50%;
+          max-width: 50%;
+          margin-bottom: 1.5rem;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .rooms-section .col-xl-4 {
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+
+        .rooms-section .d-flex.justify-content-between.align-items-center {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+
+        .rooms-section h2 {
+          font-size: 1.8rem;
+        }
+
+        .rooms-section hr {
+          width: 50%;
+          margin: 0 auto;
+        }
+
+        .room-card .btn {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+
+
+  </head>
+      <body class="home-page">
+
+  <!-- navbar section -->
+
+  <jcms:module:header/>
+
+
+  <!-- navbar section end -->
+
+  <!-- Hero Section -->
+  <section class="hero mb-5">
+
+    <div class="owl-carousel owl-theme owl--home z-1">
+      <div class="item bg-red text-center px-5 hero-background position-relative" id="backImage"
+        style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80');">
+        <!-- hero text overlay -->
+        <div class="container overlay position-absolute z-2 top-50 text-white ps-5 ms-5 ">
+          <h1 class="display-4 fw-bold text-start ps-5 ms-5">The Best Hotel</h1>
+          <h1 class="display-4 fw-bold text-center pe-5 me-5"> Deals in the World</h1>
+          <!-- <a href="#" class="btn btn-warning mt-4">BOOK NOW</a>-->
+        </div>
+
+      </div>
+      <div class="item bg-red text-center px-5 hero-background position-relative" id="backImage"
+        style="background-image: url('images/hotel-background.jpg');">
+        <!-- hero text overlay -->
+        <div class="container overlay position-absolute z-2 top-50 text-white ps-5 ms-5 ">
+          <h1 class="display-4 fw-bold text-start ps-5 ms-5">The Best Hotel</h1>
+          <h1 class="display-4 fw-bold text-center pe-5 me-5"> Deals in the World</h1>
+          <!-- <a href="#" class="btn btn-warning mt-4">BOOK NOW</a>-->
+        </div>
+
+        slide 21
+      </div>
+      <div class="item bg-red text-center px-5 hero-background position-relative" id="backImage"
+        style="background-image: url('images/hotel-background-2.jpg');">
+        <!-- Content can go here if needed -->
+        <!-- hero text overlay -->
+        <div class="container overlay position-absolute z-2 top-50 text-white ps-5 ms-5 ">
+          <h1 class="display-4 fw-bold text-start ps-5 ms-5">The Best Hotel</h1>
+          <h1 class="display-4 fw-bold text-center pe-5 me-5"> Deals in the World</h1>
+          <!-- <a href="#" class="btn btn-warning mt-4">BOOK NOW</a>-->
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- hero forms -->
+    <form action="" id="booking-form" class="position-absolute z-2 start-50 w-75 translate-middle-x bottom-0 ">
+      <div class="row bg-black">
+        <div class="col-md-3 col-sm-6 px-4 py-4">
+          <label for="checkin" class="text-white">Check-in</label>
+          <!-- <div class="d-flex">
+              <input type="text" id="checkin" class="form-control p-0 form-background" placeholder="mm/dd/yyyy"><i
+                class="fa-solid fa-calendar-days" style="color: #caa169"></i>
+            </div> -->
+          <div class="position-relative" style="isolation: isolate;">
+            <input type="text" id="checkin" class="form-control ps-0 form-background" placeholder="mm/dd/yyyy">
+            <i class="fa-solid fa-calendar-days position-absolute top-50 end-0 translate-middle-y  me-2"
+              style="color: #caa169; z-index: -1; "></i>
+          </div>
+
+        </div>
+        <div class="col-md-3 col-sm-6  px-4 py-4  border-start">
+
+          <label for="checkout" class="text-white">Check-out</label>
+          <!-- <div class="d-flex">
+              <input type="text" id="checkout" class="form-control p-0 form-background" placeholder="mm/dd/yyyy"><i
+                class="fa-solid fa-calendar-days" style="color: #caa169"></i>
+            </div> -->
+          <div class="position-relative " style="
+              isolation: isolate;">
+            <input type="text" id="checkout" class="form-control ps-0 form-background" placeholder="mm/dd/yyyy">
+            <i class="fa-solid fa-calendar-days  position-absolute top-50 end-0 translate-middle-y me-2"
+              style="color: #caa169; z-index: -1; "></i>
+          </div>
+
+        </div>
+
+        <div class="col-md-3 col-sm-6 px-4 py-4 border-start">
+          <label for="rooms" class="text-white">Room</label>
+
+          <div class="position-relative">
+            <select class="form-select form-background p-0 pe-5" aria-label="Default select example">
+              <!-- <option selected class="text-dark">1 room</option> -->
+              <option class="text-dark" value="1">1 room</option>
+              <option class="text-dark" value="2">2 rooms</option>
+              <option class="text-dark" value="3">3 rooms</option>
+            </select>
+            <span class="position-absolute top-50 end-0 translate-middle-y me-3" style="pointer-events: none; ">
+              <i class="fa fa-chevron-down text-secondary"></i>
+            </span>
+          </div>
+
+        </div>
+        <div class="col-md-3 col-sm-6  p-0 border-start">
+          <button type="submit"
+            class="form-background position-relative translate-middle-y top-50 checkin w-100 h-100 fw-bold btn-fill book">CHECK
+            AVAILABILITY</button>
+        </div>
+      </div>
+    </form>
+    <!-- hero forms end -->
+
+  </section>
+  <!-- Hero Section end -->
+
+  <!-- Welcome Section -->
+  <section class="container welcome-section py-5 my-5">
+    <div class="row mt-5 py-5">
+      <!-- text section -->
+
+      <div class="col-xl-4  mt-4 text-start">
+        <p style="color: #caa169;">Accomodations</p>
+        <h1 class="mb-3">Welcome Our Hotels And Resorts</h1>
+        <p class="mb-4 py-3">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nostrum veniam provident
+          accusantium
+          eaque nesciunt, blanditiis minus quo ipsum illo, fugit architecto accusamus ea natus voluptatem! Ab tempore
+          reiciendis assumenda quidem!.</p>
+
+
+        <a class="btn btn-fill text-white px-4 py-3  justify-content-center  text-center ps-5
+          " href="#">READ MORE<i class="fa-solid fa-arrow-right  px-3"></i></a>
+      </div>
+      <!-- images section -->
+      <div class=" col-xl-8  mt-5">
+        <div class="position-relative">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+            alt="Room" width="600" class=" border  border-warning border-5">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+            alt="Room" class=" position-absolute z-1 end-0 bottom-50 border-white border border-5 rounded-bottom-3 "
+            width="450" />
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Rooms Section -->
+  <section class="py-5 my-5  bg-light home-room-section"
+    style=" box-shadow: 0 .5rem .375rem -0.375rem rgb(0, 0, 0/40%);">
+    <div class="container py-5 my-5">
+
+      <!-- rooms section nav -->
+      <div class="pb-3 pt-0 text-center">
+        <p style="color: #caa169;">Sub heading</p>
+        <h1 class="mb-3">Our Rooms</h1>
+      </div>
+
+      <!-- room section images -->
+      <div class="row g-3  room-img">
+        <div class="col-12 col-lg-4 col-xl-3 h-100">
+          <div class="position-relative overflow-hidden rounded room-card home-room-card "> <img
+              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              alt="Gallery 1" class="img-fluid w-100 h-100 object-cover">
+            <div class="room-overlay text-white p-4">
+              <h6 class="mb-0">Small Suite</h6>
+              <small>$120 / night</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 col-xl-6 h-100">
+          <div class="position-relative overflow-hidden rounded room-card home-room-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              alt="Gallery 1" class="img-fluid w-100 h-100 object-cover">
+            <div class="room-overlay text-white p-4">
+              <h6 class="mb-0">Small Suite</h6>
+              <small>$120 / night</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 col-xl-3 h-100">
+          <div class="position-relative overflow-hidden rounded room-card home-room-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              alt="Gallery 1" class="img-fluid w-100 h-100 object-cover">
+            <div class="room-overlay text-white p-4">
+              <h6 class="mb-0">Small Suite</h6>
+              <small>$120 / night</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 h-100">
+          <div class="position-relative overflow-hidden rounded room-card home-room-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              alt="Gallery 1" class="img-fluid w-100 h-100 object-cover">
+            <div class="room-overlay text-white p-4">
+              <h6 class="mb-0">Small Suite</h6>
+              <small>$120 / night</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 h-100">
+          <div class="position-relative overflow-hidden rounded room-card home-room-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              alt="Gallery 1" class="img-fluid w-100 h-100 object-cover">
+            <div class="room-overlay text-white p-4">
+              <h6 class="mb-0">Small Suite</h6>
+              <small>$120 / night</small>
+            </div>
+          </div>
+        </div>
+
+  </section>
+
+  <!-- our foods section -->
+  <section class="py-5 my-5 food-section">
+    <div class="container  my-5">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1080&q=80"
+            class="img-fluid mb-3" alt="Restaurant">
+
+        </div>
+        <div class="col-md-6 p-5 m-auto ">
+          <p style="color: #caa169;">Our Food</p>
+          <h1 class="display-4 my-4 fw-normal fst-normal">Restaurant Silo</h1>
+          <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Asperiores impedit commodi
+            aperiam
+            ratione
+            animi? Vitae esse exercitationem dolorem.</p>
+          <a href="#" class="btn btn-nofill my-4 px-3 py-2 fw-semibold  ">READ MORE<i
+              class="fa-solid fa-arrow-right  ps-3"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- our foods section end -->
+
+  <!-- library section -->
+  <section class="py-5 my-5 bg-light library-section">
+    <div class="container py-5 my-5">
+      <div class="row g-4">
+        <div class="col-md-6 p-5 m-auto ">
+          <p style="color: #caa169;">Read Our Books</p>
+          <h1 class="display-4 my-4 fw-normal fst-normal">The Library</h1>
+          <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit. Asperiores impedit commodi
+            aperiam
+            ratione
+            animi? Vitae esse exercitationem dolorem.</p>
+          <a href="#" class="btn btn-nofill my-4  px-3 py-2 fw-semibold  ">READ MORE<i
+              class="fa-solid fa-arrow-right  ps-3"></i></a>
+        </div>
+        <div class="col-md-6">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1080&q=80"
+            class="img-fluid mb-3" alt="Library">
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- library section end -->
+
+  <!-- Facilities -->
+  <section class="py-5 my-5 ">
+    <div class="container ">
+      <div class="pb-4 pt-0 text-center">
+        <p style="color: #caa169;">Sub heading</p>
+        <h1 class="mb-3">Our Facilities</h1>
+      </div>
+      <div class="row ">
+        <!-- Service Item -->
+        <div class="col-md-4 ">
+          <div class="service-box py-3">
+            <div class="icon-circle">
+              <img src="images/room-cleaning.jpg" alt="Room Cleaning">
+            </div>
+            <div>
+              <h5 class="mb-1">Room Cleaning</h5>
+              <p class="mb-0 text-muted">Proin massa augue, lacinia at blandit ac, fringilla scelerisque tortor</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-box py-3">
+            <div class="icon-circle">
+              <img src="images/room-cleaning.jpg" alt="Room Wifi">
+            </div>
+            <div>
+              <h5 class="mb-1">Room Wifi</h5>
+              <p class="mb-0 text-muted">Proin massa augue, lacinia at blandit ac, fringilla scelerisque tortor</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-box py-3">
+            <div class="icon-circle">
+              <img src="images/room-cleaning.jpg" alt="Pick & Drop">
+            </div>
+            <div>
+              <h5 class="mb-1">Pickup & Drop</h5>
+              <p class="mb-0 text-muted">Proin massa augue, lacinia at blandit ac, fringilla scelerisque tortor</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repeat for second row -->
+        <div class="col-md-4">
+          <div class="service-box py-3">
+            <div class="icon-circle">
+              <img src="/images/room-cleaning.jpg" alt="Room Cleaning">
+            </div>
+            <div>
+              <h5 class="mb-1">Room Cleaning</h5>
+              <p class="mb-0 text-muted">Proin massa augue, lacinia at blandit ac, fringilla scelerisque tortor</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-box py-3">
+            <div class="icon-circle">
+              <img src="images/room-cleaning.jpg" alt="Room Wifi">
+            </div>
+            <div>
+              <h5 class="mb-1">Room Wifi</h5>
+              <p class="mb-0 text-muted">Proin massa augue, lacinia at blandit ac, fringilla scelerisque tortor</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="service-box py-3">
+            <div class="icon-circle">
+              <img src="images/room-cleaning.jpg" alt="Pickup & Drop">
+            </div>
+            <div>
+              <h5 class="mb-1">Pickup & Drop</h5>
+              <p class="mb-0 text-muted">Proin massa augue, lacinia at blandit ac, fringilla scelerisque tortor</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+  <!-- Facilities end-->
+
+  <!-- Gallery section -->
+  <section class="py-5 my-5 bg-light gallery-section" style=" box-shadow: 0 .5rem .375rem -0.375rem rgb(0, 0, 0/40%);">
+    <div class="container my-5 py-5">
+      <div class="row g-2">
+        <!-- Left Column -->
+        <div class="col-md-4 px-1 d-flex flex-column gap-2">
+          <div class="gallery-layout position-relative overflow-hidden rounded">
+            <a href="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              class="glightbox d-block" data-gallery="gallery">
+              <img class="gallery-img w-100"
+                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+                alt="Gallery 1">
+              <div class="gallery-overlay text-white p-4">
+                <h6 class="mb-0">Luxury</h6>
+                <small class="position-absolute bottom-0 pb-5 ps-5">$120 / night</small>
+              </div>
+            </a>
+          </div>
+
+          <div class="gallery-layout position-relative overflow-hidden rounded">
+            <a href="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              class="glightbox d-block" data-gallery="gallery">
+              <img class="gallery-img w-100"
+                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+                alt="Gallery 2">
+              <div class="gallery-overlay text-white p-4">
+                <h6 class="mb-0">Luxury</h6>
+                <small class="position-absolute bottom-0 pb-5 ps-5">$120 / night</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center Column (unchanged layout as you had) -->
+        <div class="col-md-4 gallery-center d-flex flex-column py-0 px-1 text-center position-relative rounded gap-3">
+          <div class="mb-3">
+            <h1 class="pb-3">Our Gallery</h1>
+            <p class="pb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate sit, vitae ullam sunt
+              saepe illo.</p>
+            <a href="html/gallery.html" class="btn btn-fill mb-2 mx-auto py-2 px-4">VIEW ALL Categories</a>
+          </div>
+          <!-- Center Image Block -->
+          <div class="gallery-layout position-relative overflow-hidden rounded h-100">
+            <a href="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              class="glightbox d-block h-100" data-gallery="gallery">
+              <img class="gallery-img w-100 h-100 object-fit-cover"
+                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+                alt="Gallery 3">
+              <div class="gallery-overlay text-white p-4">
+                <h6 class="mb-0">Luxury</h6>
+                <small class="position-absolute bottom-0 pb-5 start-0 ps-5 ms-4 ">$120 / night</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-md-4 px-1 d-flex flex-column gap-2">
+          <div class="gallery-layout position-relative overflow-hidden rounded">
+            <a href="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              class="glightbox d-block" data-gallery="gallery">
+              <img class="gallery-img w-100"
+                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+                alt="Gallery 4">
+              <div class="gallery-overlay text-white p-4">
+                <h6 class="mb-0">Luxury</h6>
+                <small class="position-absolute bottom-0 pb-5 ps-5">$120 / night</small>
+              </div>
+            </a>
+          </div>
+
+          <div class="gallery-layout position-relative overflow-hidden rounded">
+            <a href="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+              class="glightbox d-block" data-gallery="gallery">
+              <img class="gallery-img w-100"
+                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1080&q=80"
+                alt="Gallery 5">
+              <div class="gallery-overlay text-white p-4">
+                <h6 class="mb-0">Luxury</h6>
+                <small class="position-absolute bottom-0 pb-5 ps-5">$120 / night</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+  <!-- Gallery section end -->
+
+  <!-- Testimonial Section -->
+  <section class="py-5 my-5 testimonial text-center my-5">
+    <div class="container py-5 ">
+      <div class="py-5 pt-0">
+        <p style="color: #caa169;">Sub heading</p>
+        <h1 class="mb-3">Testimonials heading</h1>
+      </div>
+      <div class="owl-carousel owl-theme owl--testimonial">
+        <div class="item bg-red text-center px-5">
+          <div class="reviews  ">
+            <img width="300"
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&q=80"
+              alt="Client" class="mb-3 "></div>
+          <div class=" m-4 mx-auto px-5 ">
+            <h5>Pavo Services is great </h5>
+            <p class="m-4">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quo, exercitationem, libero
+              eius hic saepe
+              sed quidem ipsam culpa non alias excepturi. Totam, accusamus eos eveniet facilis ipsam, amet animi
+              enim veniam rem temporibus, voluptatem odio maxime obcaecati ipsum atque blanditiis recusandae cumque.
+              Rem pariatur a dolores dolorum vero in! Recusandae..</p>
+            <h5 class="m-4">Ksenia Sternia </h5>
+            <p class="text-muted m-4">Travel Lover</p>
+          </div>
+        </div>
+        <div class="item bg-red text-center px-5">
+          <div class="reviews  ">
+            <img width="300" src="images/room-cleaning.jpg" alt="Client" class="mb-3 "></div>
+          <div class=" m-4 mx-auto px-5 ">
+            <h5>Pavo Services is great </h5>
+            <p class="m-4">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quo, exercitationem, libero
+              eius hic saepe
+              sed quidem ipsam culpa non alias excepturi. Totam, accusamus eos eveniet facilis ipsam, amet animi
+              enim veniam rem temporibus, voluptatem odio maxime obcaecati ipsum atque blanditiis recusandae cumque.
+              Rem pariatur a dolores dolorum vero in! Recusandae..</p>
+            <h5 class="m-4">Ksenia Sternia </h5>
+            <p class="text-muted m-4">Travel Lover</p>
+          </div>
+        </div>
+        <div class="item bg-red text-center px-5">
+          <div class="reviews  ">
+            <img width="300"
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&q=80"
+              alt="Client" class="mb-3 "></div>
+          <div class=" m-4 mx-auto px-5 ">
+            <h5>Pavo Services is great </h5>
+            <p class="m-4">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quo, exercitationem, libero
+              eius hic saepe
+              sed quidem ipsam culpa non alias excepturi. Totam, accusamus eos eveniet facilis ipsam, amet animi
+              enim veniam rem temporibus, voluptatem odio maxime obcaecati ipsum atque blanditiis recusandae cumque.
+              Rem pariatur a dolores dolorum vero in! Recusandae..</p>
+            <h5 class="m-4">Ksenia Sternia </h5>
+            <p class="text-muted m-4">Travel Lover</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Testimonial Section end -->
+
+
+  <!-- Where to Find Us Section -->
+  <section class="bg-light py-5 pt-2 ">
+    <div class="container py-5 my-5 text-center">
+      <div class="py-3 ">
+        <p style="color: #caa169;">Sub heading</p>
+        <h2 class=" mb-4">Where to Find Us</h2>
+      </div>
+
+      <!-- Scrollable Location Options -->
+      <div class="d-flex overflow-auto mb-4 gap-2 flex-nowrap justify-content-center pb-3" id="placeList">
+        <button class="btn place-btn px-3 flex-shrink-0 text-nowrap active" data-place="hotel">Our
+          Hotel</button>
+        <button class="btn place-btn px-3 flex-shrink-0 text-nowrap" data-place="pulchowk">Pulchowk</button>
+        <button class="btn place-btn px-3 flex-shrink-0 text-nowrap" data-place="kathgodam">Kathgodam</button>
+        <button class="btn place-btn px-3 flex-shrink-0 text-nowrap" data-place="temple">Nearby
+          Temple</button>
+        <button class="btn place-btn px-3 flex-shrink-0 text-nowrap" data-place="lake">Beautiful
+          Lake</button>
+      </div>
+
+      <!-- Display Area -->
+      <div class="card shadow">
+        <div class="card-body p-0">
+          <div class="row g-0">
+            <!-- Removed gutter (g-0) -->
+
+            <!-- Left Image Column -->
+            <div class="col-lg-7">
+              <img id="placeImage" class="img-fluid rounded-0 w-100"
+                style="object-fit: cover; height: 100%; max-height: 600px;" alt="Place Image">
+            </div>
+
+
+            <!-- Right Info Column -->
+            <div class="col-lg-5 d-flex flex-column justify-content-center text-start text-dark"
+              style="background-color: #f5eee1; padding: 3rem; min-height: 450px;">
+
+              <span class="text-uppercase small mb-2" style="color: #caa169;">Featured Destination</span>
+              <h3 id="placeTitle" class="fw-bold mb-3">Majestic Fort</h3>
+
+              <!-- Location Info -->
+              <div class="mb-3">
+                <p class="mb-1 text-secondary">
+                  <i class="fa-solid fa-location-dot me-2" style="color: #caa169;"></i>Jaipur, Rajasthan, India
+                </p>
+                <p class="mb-1 text-secondary">
+                  <i class="fa-solid fa-route me-2" style="color: #caa169;"></i>2.5 km from City Center · ~10 min
+                  drive
+                </p>
+                <p class="mb-1 text-secondary">
+                  <i class="fa-solid fa-clock me-2" style="color: #caa169;"></i>Open: 8:00 AM – 6:00 PM
+                </p>
+              </div>
+
+              <!-- Description -->
+              <p id="placeDesc" class="text-secondary lead">
+                Experience history and heritage at its finest. This grand fort stands as a testament to Rajputana
+                glory and offers panoramic views of Jaipur.
+              </p>
+
+              <!-- Highlights -->
+              <div class="d-flex flex-wrap gap-3 mt-2 mb-4">
+                <span class="badge border border-1 text-dark" style="background-color: #f8f9fa; border-color: #caa169;">
+                  <i class="fa-solid fa-wifi me-1" style="color: #caa169;"></i> Free Wi-Fi
+                </span>
+                <span class="badge border border-1 text-dark" style="background-color: #f8f9fa; border-color: #caa169;">
+                  <i class="fa-solid fa-car me-1" style="color: #caa169;"></i> Parking Available
+                </span>
+                <span class="badge border border-1 text-dark" style="background-color: #f8f9fa; border-color: #caa169;">
+                  <i class="fa-solid fa-snowflake me-1" style="color: #caa169;"></i> Air Conditioned
+                </span>
+                <span class="badge border border-1 text-dark" style="background-color: #f8f9fa; border-color: #caa169;">
+                  <i class="fa-solid fa-camera me-1" style="color: #caa169;"></i> Guided Tours
+                </span>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="align-items-baseline d-flex gap-3 justify-content-end mt-auto">
+                <button id="readMoreBtn" class="btn btn-link p-0 mb-3 text-decoration-none"
+                  style="color: #caa169; display: none;">
+                  Read More
+                </button>
+                <button id="getHereBtn" class="btn text-white"
+                  style="background-color: #caa169; border: none; padding: 0.5rem 1rem;">
+                  <i class="bi bi-geo-alt-fill me-1"></i> Get Directions
+                </button>
+              </div>
+            </div>
+
+
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Map Modal -->
+    <div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="mapModalLabel">Location Map</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="ratio ratio-16x9">
+              <iframe id="modalMap" src="" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer section -->
+  <footer class="bg-dark text-white pt-5 pb-3">
+    <div class="container-fluid ">
+      <div class="row p-5 m-auto mx-5">
+        <div class="col-md-4">
+          <h6 class="mb-5 fs-4 footer--text_heading">About Us</h6>
+          <ul class="list-unstyled quick--links">
+            <li>
+              <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla vel voluptatibus ratione sed quidem
+                odit,
+                laborum saepe recusandae quisquam..
+              </p>
+            </li>
+            <li><i class="fa-solid fa-phone"></i> (+01) 123 456 789 </li>
+            <li><i class="fa-regular fa-envelope"></i> info@hostelly.com </li>
+            <li><i class="fa-solid fa-location-dot"></i> 123 Street, City, Country</li>
+          </ul>
+
+        </div>
+        <div class="col-md-2">
+          <h6 class="mb-5 fs-4 footer--text_heading">Quick Links</h6>
+          <ul class="list-unstyled quick--links">
+            <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="#" class="text-white text-decoration-none">About us</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Reservation</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Attractive Spots</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Latest Blogs</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <h6 class="mb-5 fs-4 footer--text_heading">Our Services</h6>
+          <ul class="list-unstyled quick--links">
+            <li><a href="#" class="text-white text-decoration-none">Room Service</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Food & Drinks</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Spa & Wellness</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Gym & Fitness</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Swimming Pool</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Event Hosting</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4">
+          <h6 class="mb-5 fs-4 footer--text_heading">Subscribe</h6>
+          <p class="mb-4">Get our exclusive offers</p>
+          <form class="d-flex mb-4 ">
+            <input type="email" class="form-control rounded-end-0" placeholder="Email">
+            <button class="btn btn-fill rounded-start-0 rounded-end-2">→</button>
+          </form>
+          <div class="mt-3 mb-4">
+            <a href="#" class="text-white me-2"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-2"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="text-white me-2"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="text-white me-2"><i class="fa-brands fa-google"></i></a>
+
+          </div>
+        </div>
+      </div>
+      <hr class="border-light">
+
+      <div class="d-flex  justify-content-between align-items-center mb-0 px-5 m-auto mx-5">
+        <p class="text-center mb-0">&copy; 2025 Hostelly. All rights reserved.</p>
+
+        <ul class="d-flex flex-row list-unstyled gap-4 mb-0 ">
+          <li><a href="#rooms" class="btn text-white py-2 px-2 py-2 px-4 btn-sm   ">Home</a></li>
+          <li><a href="#rooms" class="btn text-white py-2 px-2  btn-sm ">Rooms
+            </a></li>
+          <li><a href=" #rooms" class="btn text-white py-2 px-2  btn-sm ">About us </a></li>
+          <li><a href="#" class="btn text-white py-2 px-2  btn-sm ">Services</a></li>
+          <li><a href="#" class="btn text-white py-2 px-2  btn-sm "> Gallery</a></li>
+          <li><a href="#" class="btn text-white py-2 px-2  btn-sm "> Contact</a></li>
+        </ul>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- bootstrap js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+  <!-- carousel js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="js/carousel.js">
+
+  </script>
+
+  <!-- js for maps -->
+  <script src="js/maps.js"></script>
+
+  <script src="js/navbar.js"></script>
+
+  <!-- <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const navLink = document.querySelector(".navbar-brand");
+        const baseURL = window.location.origin;
+        navLink.href = `${baseURL}/project/index.html`; // Correct template literal
+
+        // Add active class based on click
+        const navItems = document.querySelectorAll(".nav-item .nav-link");
+
+        navItems.forEach(link => {
+          link.addEventListener('click', () => {
+            navItems.forEach(item => item.classList.remove('active'));
+            link.classList.add('active');
+          });
+        });
+      });
+    </script> -->
+  <script src='https://code.jquery.com/jquery-3.7.1.js'></script>
+  <script src='https://code.jquery.com/ui/1.14.1/jquery-ui.js'></script>
+  <script>
+    $(function () {
+      $("#checkin").datepicker({
+        dateFormat: "mm/dd/yy"
+      });
+      $("#checkout").datepicker({
+        dateFormat: "mm/dd/yy"
+      });
+    });
+  </script>
+
+  <!-- GLightbox JS -->
+  <script src='https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js'></script>
+
+  <script src="assets/js/glightbox.js"></script>
+  </body>
+
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <jcms:site:seotitle/>
+
+  <!-- Fevicon -->
+  <jcms:site:fevicon/>
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"> -->
+  <link rel="stylesheet" href="./assets/css/owl.carousel.min.css">
+  <link rel="stylesheet" href="./assets/css/owl.theme.default.min.css">
+  <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.css">
+  <link rel="stylesheet" href="./assets/css/daterangepicker.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+</head>
+
+<body>
+  <!-- navbar -->
+  <section class="nav-bar position-absolute w-100 z-2">
+    <div class="d-flex justify-content-between align-items-center">
+    <a class="navbar-brand logo-img ms-3" href="/"><img src="./image/lgo.png" class="d-block" width="200" alt="logo"></a>
+    <!-- form and button -->
+    <div class="d-flex justify-content-between form__width_home form__bg_color py-3 px-3 position-fixed end-0 rounded-start navbar_sticky">
+    <form class="booking-form" method="GET" action="result.php" target="_blank" id="booking_form">
+      <div class="row gx-0">
+        <div class="col-md-8 d-inline-flex align-items-center custom-border rounded-start form-lg-hide">
+          <i class="fa-light fw-medium fa-calendar ps-2"></i>
+          <input type="hidden" name="hotel_code" value="neiApE6">
+          <!--<input class="form-control me-2 border-0 py-1 bg-transparent" type="text" id="datepicker" class="border-0" placeholder="Check In / Check Out">-->
+          <input class="form-control me-2 border-0 py-1 bg-transparent" type="text" id="date-picker" class="border-0" placeholder="Check In / Check Out">
+            <input type="hidden" name="" id="hotel_check_in">
+            <input type="hidden" name="" id="hotel_check_out">
+        </div>
+        <div class="col-md-4">
+          <button class="btn text-nowrap btn_styling text-white rounded-start-0 py-2 px-xl-3 rounded_all_lg" id="value_on_change" type="submit">Check Availability</button>
+        </div>
+      </div>
+    </form>
+    <!-- navbar button -->
+    <img src="image/dots.png" alt="" width="39" height="39" id="show-sidebar" class="navbar-toggle" class="mx-3">
+    <!-- menu -->
+    <!-- menu bar-->
+    </div>
+    <!-- form and button end -->
+    </div>
+    </section>
+
+   <section id="nav--menu">
+    <div class="page-wrapper chiller-theme">
+      <nav id="sidebar" class="sidebar-wrapper">
+        <div class="sidebar-content">
+          <div class="sidebar-brand">
+            <div id="close-sidebar">
+              <i class="fas fa-times"></i>
+            </div>
+          </div>
+          <!-- sidebar-header  -->
+          <div class="sidebar-menu">
+          </div>
+          <!-- sidebar-menu  -->
+        </div>
+      </nav>
+      <!-- sidebar-wrapper  -->
+      <!-- page-content" -->
+    </div>
+
+   </section>
+  <!-- banner section -->
+  <div class="slider_banner">
+    <div class="owl-carousel room-slider position-relative">
+      <div class="item">
+        <img src="image/Room1.jpg" alt="">
+      </div>
+      <div class="item">
+        <img src="image/Room2A.jpg" alt="">
+      </div>
+      <div class="item">
+        <img src="image/Room1B.jpg" alt="">
+      </div>
+    </div>
+  </div>
+  <!-- banner section end -->
+  <!-- article section -->
+  <section class="custom-container py-md-5">
+    <div class="room_details">
+      <div class="row justify-content-center">
+        <div class="col-xl-9">
+          <div class="room_info">
+            <h2 class="my-3">Super Deluxe room</h2>
+            <div class="room_occupancy">
+              <ul class="list-unstyled d-flex gap-4 mb-5">
+                <li><span class="fw-semibold"><i class="fa-thin fa-up-right-and-down-left-from-center me-2"></i>Size : </span> 250 sq.ft.</li>
+                <li><span class="fw-semibold"><i class="fa-light fa-user me-2"></i>Occupancy : </span> 3 Adults</li>
+              </ul>
+              </div>
+            <p class="lh-lg pe-lg-5" style="text-align:justify">Experience comfort in our Super Deluxe Room, crafted with wooden walls, stone accents, and warm lighting for a cozy ambiance. The spacious room features a large bed adorned with vibrant pillows and a stylish cover, making it an ideal spot to unwind after a busy day. A wooden desk, a comfortable seating area, and ample space enhance convenience, while every detail is designed for a relaxing and enjoyable stay.
+ </p>
+          </div>
+        </div>
+        <aside class="col-xl-3 px-0 room-side justify-content-center align-items-center d-flex mt-4">
+          <div class="room--features-info">
+            <div class="price_info text-center py-4">
+              <h4 class="mb-0 text-white fs-4 text-uppercase mb-1">Starting from</h4>
+              <h2 class="fs-1 text-white mb-0">USD 195 /-</h2>
+            </div>
+
+          </div>
+        </aside>
+        <div class="col-md-12 mt-5">
+          <!-- room amenities -->
+          <div class="room_amenities my-5">
+            <h2 class="my-5 text-center">Room Amenities</h2>
+            <div class="row gap-2 gap-sm-5">
+              <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/bed.webp" alt="wifi" class="mb-3" width="100%">
+                <p>Comfortable King Bed</p>
+              </div>
+              <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/air-conditioner.png" alt="wifi" class="mb-3" width="100%">
+                <p>Air Conditioning</p>
+              </div>
+              <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/wifi.png" alt="wifi" class="mb-3" width="100%">
+                <p>Free Wi-Fi</p>
+              </div>
+              <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/led-tv.png" alt="wifi" class="mb-3" width="100%">
+                <p>Flat-screen TV</p>
+              </div>
+              <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/balcony.png" alt="wifi" class="mb-3" width="100%">
+                <p>Private Balcony</p>
+              </div>
+              <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/mini.png" alt="wifi" class="mb-3" width="100%">
+                <p>Mini Bar</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/hot-drink.png" alt="wifi" class="mb-3" width="100%">
+                <p>Tea & Coffee Maker</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/shield.png" alt="wifi" class="mb-3" width="100%">
+                <p>In-room Safe</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/shower.png" alt="wifi" class="mb-3" width="100%">
+                <p>Hot/Cold Water</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/bathtub.png" alt="wifi" class="mb-3" width="100%">
+                <p>Bathtub</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/toiletries.png" alt="wifi" class="mb-3" width="100%">
+                <p>Toiletries</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/hairdryer.png" alt="wifi" class="mb-3" width="100%">
+                <p>Hairdryer</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/slippers.png" alt="wifi" class="mb-3" width="100%">
+                <p>Slippers</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/room-service.png" alt="wifi" class="mb-3" width="100%">
+                <p>24/7 Room Service</p>
+              </div>
+               <div class="col-lg-2 col-sm-3 col-5 room__icons text-center">
+                <img src="./image/icons/cleaning-tools.png" alt="wifi" class="mb-3" width="100%">
+                <p>Daily Housekeeping</p>
+              </div>
+              <div class="col-lg-2 col-sm-3 col-5 room__icons text-center opacity-0 d-sm-none">
+              </div>
+            </div>
+          </div>
+          <!-- room amenities end -->
+           <!-- other similar rooms -->
+               <div class="other--rooms my-5">
+            <h2 class="my-3 mt-5">Similar Rooms</h2>
+            <div class="owl-carousel owl-other-rooms position-relative">
+              <div class="item">
+                <div class="card mt-2 bg-transparent border-0">
+                  <img class="card-img-top" src="image/room.png" alt="Card image cap">
+                  <div class="card-body mb-4 me-4">
+                    <h5 class="card-title mb-3"><a href="deluxe.html" class="text-decoration-none">Deluxe
+                        Room</a></h5>
+                    <p class="card-text mb-4">Enjoy a peaceful and comfortable stay in our Deluxe Single Room, perfect for solo travelers. The room features warm wooden interiors and soft lighting, creating a relaxing atmosphere.</p>
+                    <a href="deluxe.html" class="booking--btn text-decoration-none">Explore</a>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="card mt-2 bg-transparent border-0">
+                  <img class="card-img-top" src="image/room.png" alt="Card image cap">
+                  <div class="card-body mb-4 me-4">
+                    <h5 class="card-title mb-3"><a href="junior-suite.html" class="text-decoration-none">Junior
+                        Suite Room</a></h5>
+                    <p class="card-text mb-4">The Junior Suite is designed to provide a relaxing and comfortable stay, featuring twin beds with soft linens and pillows for a restful sleep.</p>
+                    <a href="junior-suite.html" class="booking--btn text-decoration-none">Explore</a>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="card mt-2 bg-transparent border-0">
+                  <img class="card-img-top" src="image/room.png" alt="Card image cap">
+                  <div class="card-body mb-4 me-4">
+                    <h5 class="card-title mb-3"><a href="suite.html" class="text-decoration-none">
+                        Suite Room</a></h5>
+                    <p class="card-text mb-4">Experience unmatched comfort in the Suite Room at Temple Bell. Thoughtfully designed, the room features a spacious layout with stylish furnishings and a warm inviting ambiance.</p>
+                    <a href="suite.html" class="booking--btn text-decoration-none">Explore</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+           <!-- other similar rooms  end-->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- footer -->
+  <footer class="footer-section">
+<!-- ajax footer -->
+<jcms:module:footer-whatsapp/>
+  </footer>
+
+  <!-- footer end -->
+
+
+
+
+
+
+
+  <!-- script -->
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script> -->
+     <script src="assets/js/jquery.min.js"></script>
+     <script src="assets/js/bootstrap.bundle.min.js"></script>
+ <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/owl.carousel.min.js"></script>
+  <script src="assets/js/moment.js"></script>
+<script src="assets/js/jquery.validate.min.js"></script>
+<script src="assets/js/daterangepicker.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
+  <script src="assets/js/custom.js"></script>
+  <!-- script -->
+
+</body>
+
+</html>

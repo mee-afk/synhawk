@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <jcms:site:seotitle/>
+
+  <!-- Fevicon -->
+  <jcms:site:fevicon/>
+  <link rel="stylesheet" href="./assets/css/owl.carousel.min.css">
+  <link rel="stylesheet" href="./assets/css/owl.theme.default.min.css">
+  <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href='https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css'>
+  <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.css'>
+  <link rel="stylesheet" href="./assets/css/daterangepicker.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/be-style.css">
+</head>
+
+<body class="be-page">
+<!-- navbar -->
+<jcms:module:header/>
+
+<div class="banner-section  align-items-end aboutus-bg-img d-flex justify-content-center position-relative text-white" style="background: url(https://www.templebellnepal.com/images/articles/pYMFI-try2.jpg) no-repeat center/cover;">
+  <h1 class="position-absolute z-1">Booking</h1>
+</div>
+
+<!-- start Booking form script -->
+<div class="be-wrapper">
+  <div id="be-booking-form"></div>
+</div>
+<!-- end Booking form script -->
+
+
+<jcms:module:footer-booking/>
+
+<!-- footer end -->
+
+
+<!-- script -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/swiper-bundle.min.js"></script>
+<script src="assets/js/owl.carousel.min.js"></script>
+<script src="assets/js/moment.js"></script>
+<script src="assets/js/jquery.validate.min.js"></script>
+<script src="assets/js/daterangepicker.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
+<script src='https://www.google.com/recaptcha/api.js' async defer></script>
+<script src="assets/js/custom.js"></script>
+<!-- script -->
+
+<script type="text/javascript">
+  $(document).ready(function () {
+    $('#contact_form').validate({
+      errorElement: 'span',
+      errorClass: 'validate-has-error text-danger',
+      rules: {
+        name: {
+          required: true,
+          minlength: 2
+        },
+        phone: {required: true, number:true},
+        email: {
+          required: true,
+          email: true
+        },
+        subject: {required: true},
+        message: {required: true}
+      },
+      messages: {
+      },
+      submitHandler: function (form) {
+        var recaptcha = jQuery("#g-recaptcha-response").val();
+        if (recaptcha === "") {
+          event.preventDefault();
+          alert("Please check the recaptcha");
+          return false;
+        }
+        var Frmval = $("form#contact_form").serialize();
+        $("button#submit").attr("disabled", "true").text('Processing...');
+        $.ajax({
+          type: "POST",
+          dataType: "JSON",
+          url: "enquery_mail.php",
+          data: "action=forcomment&" + Frmval,
+          success: function (data) {
+            var msg = eval(data);
+            $("button#submit").removeAttr("disabled").text('Send Message');
+            $('#result_msg').html(msg.message).addClass('mt-4 alert alert-success').css('display', 'block').fadeOut(10000);
+            $("form#contact_form")[0].reset();
+          }
+        });
+        return false;
+      }
+    })
+  });
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple Bell</title>
+<link rel="shortcut icon" href="./image/fav.png" type="image/x-icon">
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"> -->
+  <link rel="stylesheet" href="./assets/css/owl.carousel.min.css">
+  <link rel="stylesheet" href="./assets/css/owl.theme.default.min.css">
+  <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.css">
+  <link rel="stylesheet" href="./assets/css/daterangepicker.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+</head>
+
+<body>
+  <!-- navbar -->
+  <section class="nav-bar position-absolute w-100 z-2">
+    <div class="d-flex justify-content-between align-items-center">
+    <a class="navbar-brand logo-img ms-3" href="/"><img src="./image/lgo.png" class="d-block" width="200" alt="logo"></a>
+    <!-- form and button -->
+    <div class="d-flex justify-content-between form__width_home form__bg_color py-3 px-3 position-fixed end-0 rounded-start navbar_sticky">
+    <form class="booking-form" method="GET" action="result.php" target="_blank" id="booking_form">
+      <div class="row gx-0">
+        <div class="col-md-8 d-inline-flex align-items-center custom-border rounded-start form-lg-hide">
+          <i class="fa-light fw-medium fa-calendar ps-2"></i>
+          <input type="hidden" name="hotel_code" value="neiApE6">
+          <!--<input class="form-control me-2 border-0 py-1 bg-transparent" type="text" id="datepicker" class="border-0" placeholder="Check In / Check Out">-->
+          <input class="form-control me-2 border-0 py-1 bg-transparent" type="text" id="date-picker" class="border-0" placeholder="Check In / Check Out">
+            <input type="hidden" name="" id="hotel_check_in">
+            <input type="hidden" name="" id="hotel_check_out">
+        </div>
+        <div class="col-md-4">
+          <button class="btn text-nowrap btn_styling text-white rounded-start-0 py-2 px-xl-3 rounded_all_lg" id="value_on_change" type="submit">Check Availability</button>
+        </div>
+      </div>
+    </form>
+    <!-- navbar button -->
+    <img src="image/dots.png" alt="" width="39" height="39" id="show-sidebar" class="navbar-toggle" class="mx-3">
+    <!-- menu -->
+    <!-- menu bar-->
+    </div>
+    <!-- form and button end -->
+    </div>
+    </section>
+
+      <section id="nav--menu">
+      <div class="page-wrapper chiller-theme">
+        <nav id="sidebar" class="sidebar-wrapper">
+          <div class="sidebar-content">
+            <div class="sidebar-brand">
+              <div id="close-sidebar">
+                <i class="fas fa-times"></i>
+              </div>
+            </div>
+            <!-- sidebar-header  -->
+            <div class="sidebar-menu">
+              <!-- ajax -->
+            </div>
+            <!-- sidebar-menu  -->
+          </div>
+        </nav>
+        <!-- sidebar-wrapper  -->
+        <!-- page-content" -->
+      </div>
+
+      </section>
+
+
+   <!-- banner section -->
+    <div class="banner-section contact-img d-flex justify-content-center align-items-center position-relative text-white">
+        <h1 class="position-absolute z-1">Career</h1>
+    </div>
+   <!-- banner section end -->
+ <section class="custom-container pt-md-5 my-5">
+<div class="contact__us_wrapper">
+  <div class="contact_us pb-5">
+    <div class="row">
+        <div class='col-md-4'></div>
+
+      <div class="col-md-5 mt-5 mt-xl-0">
+        <form class="contact-form" id="careerform" enctype="multipart/form-data">
+          <h2 class="form-title">Upload your CV</h2>
+
+            <div class="row">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" required placeholder=" ">
+                    <label for="name">Name</label>
+                </div>
+
+                <div class="col-md-12 form-group">
+                    <input type="email" id="email" name="email" required placeholder=" ">
+                    <label for="email">Email</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <textarea id="message" name="message" required placeholder=" "></textarea>
+                <label for="message">Message</label>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Select CV to Upload:</label>
+                <div><small>&nbsp;</small></div>
+                <input type="file" name="myfile" id="fileToUpload" required="" accept=".pdf,.doc,.docx"
+                onChange="validate(this.value)" style="color:#fff">
+                <div class="pdf-text"><small>*.pdf *.doc *.docx</small></div>
+                <div><small>Size less than 2MB</small></div>
+                <input type="hidden" name="fileArrayname"/>
+                <div id="responseFile"></div>
+            </div>
+
+            <div id="g-recaptcha-response" class="g-recaptcha col-md-8 form-group mb-35" data-sitekey="6LeCIwcrAAAAACrI6Z7WcakgEliH1LWN2Tw4zf4I"></div>
+
+          <button type="submit" id="submit" class="submit-btn">Submit</button>
+
+          <div id="msg" class="col-sm-12 text-center"></div>
+      </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+ </section>
+
+
+  <!-- footer -->
+  <footer class="footer-section">
+<!-- ajax footer -->
+  </footer>
+
+  <!-- footer end -->
+
+
+  <!-- script -->
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script> -->
+     <script src="assets/js/jquery.min.js"></script>
+     <script src="assets/js/bootstrap.bundle.min.js"></script>
+ <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/owl.carousel.min.js"></script>
+  <script src="assets/js/moment.js"></script>
+<script src="assets/js/jquery.validate.min.js"></script>
+<script src="assets/js/daterangepicker.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
+  <script src='https://www.google.com/recaptcha/api.js' async defer></script>
+  <script src="assets/js/custom.js"></script>
+  <!-- script -->
+
+  <script type="text/javascript">
+    function validate(file) {
+         var ext = file.split(".");
+         ext = ext[ext.length - 1].toLowerCase();
+         var arrayExtensions = ["doc", "docx", "pdf"];
+         if (arrayExtensions.lastIndexOf(ext) == -1) {
+            alert("Please upload only pdf, doc or docx!");
+            $("#fileToUpload").val("");
+         }
+    }
+
+    $(document).ready(function () {
+        $('#careerform').validate({
+            errorElement: 'span',
+            errorClass: 'validate-has-error text-danger',
+            rules: {
+                name: {
+                    required: true,
+                    minlength: 2
+                },
+                email: {
+                    required: true,
+                    email: true
+                },
+                message: {required: true},
+                myfile: { required: true },
+            },
+            messages: {
+                myfile: { required: "You need to attach your CV." },
+            },
+            submitHandler: function (form) {
+                var recaptcha = jQuery("#g-recaptcha-response").val();
+                if (recaptcha === "") {
+                    event.preventDefault();
+                    alert("Please check the recaptcha");
+                    return false;
+                }
+                var Frmval = $("form#careerform").serialize();
+                $("button#submit").attr("disabled", "true").text('Processing...');
+                $.ajax({
+                    type: "POST",
+                    dataType: "JSON",
+                    url: "career_mail.php",
+                    data: "action=forcareer&" + Frmval,
+                    success: function (data) {
+                        var msg = eval(data);
+                        $("button#submit").removeAttr("disabled").text('Submit');
+                        $('#msg').html(msg.message).addClass('mt-4 alert alert-success').css('display', 'block').fadeOut(10000);
+                        $("form#careerform")[0].reset();
+                        $('#responseFile').html("");
+                        setTimeout( function(){window.location.href=window.location.href;},5000);
+                    }
+                });
+                return false;
+            }
+        })
+
+
+
+        $(document).on('change', 'input[name="myfile"]', function (e) {
+            e.preventDefault();
+            var form_data = new FormData($('#careerform')[0]);
+            $.ajax({
+                type: 'post',
+                dataType: 'json',
+                url: "fileupload.php",
+                data: form_data,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (answ) {
+                    var rec = eval(answ);
+                    $('#responseFile').html(rec.msg);
+                    $('input[name="fileArrayname"]').val(rec.filename);
+                    //jQuery("form#careerform")[0].reset();
+                }
+            })
+            return false;
+        })
+    });
+</script>
+
+</body>
+
+</html>

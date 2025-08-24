@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Halls</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+      .hero-section {
+        position: relative;
+        height: 50vh;
+        overflow: hidden;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 0 20px;
+      }
+
+      .card-img-top {
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .amenity-icon {
+        color: #0d6efd;
+        margin-right: 8px;
+      }
+
+      .amenity-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .amenity-item {
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <img
+        src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+        alt="Elegant Event Hall" class="hero-image">
+      <div class="hero-overlay">
+        <h1 class="display-4 fw-bold mb-4">Event Spaces</h1>
+        <p class="lead">Extraordinary venues for unforgettable occasions</p>
+      </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h2 class="display-5 fw-bold mb-4">Host Your Perfect Event</h2>
+            <p class="text-muted fs-5 mb-0">
+              From intimate gatherings to grand celebrations, our versatile event
+              spaces provide the perfect backdrop for any occasion. With expert
+              planning services and attention to every detail, we ensure your
+              event exceeds expectations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Spaces -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center display-5 fw-bold mb-5">Our Event Venues</h2>
+        <div class="row g-4">
+          <!-- Grand Ballroom -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1498&q=80"
+                class="card-img-top" alt="Grand Ballroom">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-people-fill fs-5 me-2"></i>
+                  <h5 class="card-title mb-0">Grand Ballroom</h5>
+                </div>
+                <p class="card-text">
+                  Our magnificent ballroom accommodates up to 500 guests with crystal chandeliers,
+                  state-of-the-art sound system, and elegant décor perfect for weddings and galas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crystal Hall -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1562664377-709f2c337eb2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                class="card-img-top" alt="Crystal Hall">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-eyeglasses fs-5 me-2"></i>
+                  <h5 class="card-title mb-0">Crystal Hall</h5>
+                </div>
+                <p class="card-text">
+                  A medium-sized venue for up to 200 guests featuring floor-to-ceiling windows with
+                  panoramic city views, perfect for corporate events and celebrations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Executive Boardroom -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80"
+                class="card-img-top" alt="Executive Boardroom">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-people-fill fs-5 me-2"></i>
+                  <h5 class="card-title mb-0">Executive Boardroom</h5>
+                </div>
+                <p class="card-text">
+                  Sophisticated meeting space for up to 20 people with built-in audiovisual equipment,
+                  ergonomic seating, and dedicated business services.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Garden Terrace -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80"
+                class="card-img-top" alt="Garden Terrace">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-house-door fs-5 me-2"></i>
+                  <h5 class="card-title mb-0">Garden Terrace</h5>
+                </div>
+                <p class="card-text">
+                  Beautiful outdoor venue surrounded by lush gardens and water features, ideal for
+                  cocktail receptions and intimate ceremonies for up to 150 guests.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panorama Suite -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80"
+                class="card-img-top" alt="Panorama Suite">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-eyeglasses fs-5 me-2"></i>
+                  <h5 class="card-title mb-0">Panorama Suite</h5>
+                </div>
+                <p class="card-text">
+                  Exclusive top-floor venue with 360-degree views, private bar, and lounge areas
+                  for up to 80 guests, perfect for VIP events and milestone celebrations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wedding Pavilion -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80"
+                class="card-img-top" alt="Wedding Pavilion">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-heart-fill fs-5 me-2"></i>
+                  <h5 class="card-title mb-0">Wedding Pavilion</h5>
+                </div>
+                <p class="card-text">
+                  Romantic dedicated space for wedding ceremonies with customizable décor options,
+                  built-in sound system, and breathtaking photo opportunities.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Amenities -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <h2 class="text-center display-5 fw-bold mb-5">Event Services & Amenities</h2>
+            <div class="card shadow">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img
+                    src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80"
+                    class="img-fluid h-100" alt="Event Services" style="object-fit: cover;">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body p-4 p-md-5">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <ul class="amenity-list">
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            Dedicated event planning team
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            Custom catering menus by our executive chef
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            State-of-the-art audiovisual equipment
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            High-speed WiFi throughout all venues
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            Customizable lighting and décor options
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="col-md-6">
+                        <ul class="amenity-list">
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            Complimentary parking for event guests
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            Bridal and VIP suites for preparation
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            On-site florist and decoration services
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            Professional photography and videography services
+                          </li>
+                          <li class="amenity-item">
+                            <i class="bi bi-check-circle-fill amenity-icon"></i>
+                            Specialized vendor partnerships for entertainment
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+
+</html>

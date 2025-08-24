@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple Bell</title>
+<link rel="shortcut icon" href="./image/fav.png" type="image/x-icon">
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"> -->
+  <link rel="stylesheet" href="./assets/css/owl.carousel.min.css">
+  <link rel="stylesheet" href="./assets/css/owl.theme.default.min.css">
+  <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.7.2/css/all.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.css">
+  <link rel="stylesheet" href="./assets/css/daterangepicker.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+</head>
+
+<body>
+  <!-- navbar -->
+  <section class="nav-bar position-absolute w-100 z-2">
+    <div class="d-flex justify-content-between align-items-center">
+    <a class="navbar-brand logo-img ms-3" href="/"><img src="./image/lgo.png" class="d-block" width="200" alt="logo"></a>
+    <!-- form and button -->
+    <div class="d-flex justify-content-between form__width_home form__bg_color py-3 px-3 position-fixed end-0 rounded-start navbar_sticky">
+    <form class="booking-form" method="GET" action="result.php" target="_blank" id="booking_form">
+      <div class="row gx-0">
+        <div class="col-md-8 d-inline-flex align-items-center custom-border rounded-start form-lg-hide">
+          <i class="fa-light fw-medium fa-calendar ps-2"></i>
+          <input type="hidden" name="hotel_code" value="neiApE6">
+          <!--<input class="form-control me-2 border-0 py-1 bg-transparent" type="text" id="datepicker" class="border-0" placeholder="Check In / Check Out">-->
+          <input class="form-control me-2 border-0 py-1 bg-transparent" type="text" id="date-picker" class="border-0" placeholder="Check In / Check Out">
+            <input type="hidden" name="" id="hotel_check_in">
+            <input type="hidden" name="" id="hotel_check_out">
+        </div>
+        <div class="col-md-4">
+          <button class="btn text-nowrap btn_styling text-white rounded-start-0 py-2 px-xl-3 rounded_all_lg" id="value_on_change" type="submit">Check Availability</button>
+        </div>
+      </div>
+    </form>
+    <!-- navbar button -->
+    <img src="image/dots.png" alt="" width="39" height="39" id="show-sidebar" class="navbar-toggle" class="mx-3">
+    <!-- menu -->
+    <!-- menu bar-->
+    </div>
+    <!-- form and button end -->
+    </div>
+    </section>
+
+   <section id="nav--menu">
+    <div class="page-wrapper chiller-theme">
+      <nav id="sidebar" class="sidebar-wrapper">
+        <div class="sidebar-content">
+          <div class="sidebar-brand">
+            <div id="close-sidebar">
+              <i class="fas fa-times"></i>
+            </div>
+          </div>
+          <!-- sidebar-header  -->
+          <div class="sidebar-menu">
+          </div>
+          <!-- sidebar-menu  -->
+        </div>
+      </nav>
+      <!-- sidebar-wrapper  -->
+      <!-- page-content" -->
+    </div>
+
+   </section>
+
+   <!-- banner section -->
+    <div class="banner-section dining-listing-img d-flex justify-content-center align-items-center position-relative text-white">
+        <h1 class="position-absolute z-1">Dining</h1>
+    </div>
+   <!-- banner section end -->
+<!-- article section -->
+ <section class="custom-container py-md-5 my-5">
+  <div class="dining_listing-wrapper">
+    <div class="row gx-xl-5 py-2 py-xl-0 py-sm-4 bg-white rounded-3 overflow-hidden align-items-center mb-5">
+      <div class="col-lg-6 ps-xl-0">
+        <img src="image/Dine.jpg" alt="" class="img-fluid">
+      </div>
+      <div class="col-lg-6">
+        <div class="room_details pe-md-4">
+          <h1 class="my-3 my-sm-4"><a href="bhojan.html" class="text-decoration-none">Bhojan Kakchya</a></h1>
+          <p class="overflow-hidden">Delight in a vibrant dining experience at Bhojan Kakchya, our spacious all-day dining restaurant with a capacity of 90 guests. Begin your day with a delightful breakfast spread, offering American, Indian, Continental, and Asian options, all crafted to perfection.
+</p>
+          <div class="room_button mt-5">
+            <div class="row">
+              <div class="col-md-6 d-flex flex-wrap align-items-center gap-3">
+                <a href="" class="text-decoration-none booking--btn d-none hide">View Menu</a>
+                <a href="bhojan.html" class="text-decoration-none booking--btn">Explore </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row gx-xl-5 py-2 py-xl-0 py-sm-4 bg-white rounded-3 overflow-hidden align-items-center mb-5">
+      <div class="col-lg-6 ps-xl-0">
+        <img src="image/aanti.jpg" alt="" class="img-fluid">
+      </div>
+      <div class="col-lg-6">
+        <div class="room_details pe-md-4">
+          <h1 class="my-3 my-sm-4"><a href="aanti.html" class="text-decoration-none">Aanti</a></h1>
+          <p class="overflow-hidden" style="text-align:justify">Discover the charm of intimate dining at Aanti, our cozy restaurant designed for up to 44 guests. It is the perfect place to enjoy a calm and relaxing meal. The menu offers a variety of options, including local dishes and international favorites, all prepared with care to delight your taste buds.
+</p>
+          <div class="room_button mt-5">
+            <div class="row">
+              <div class="col-md-6 d-flex flex-wrap align-items-center gap-3">
+                <a href="" class="text-decoration-none booking--btn d-none hide">View Menu</a>
+                <a href="aanti.html" class="text-decoration-none booking--btn">Explore </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row gx-xl-5 py-2 py-xl-0 py-sm-4 bg-white rounded-3 overflow-hidden align-items-center mb-5">
+      <div class="col-lg-6 ps-xl-0">
+        <img src="image/bar2.jpg" alt="" class="img-fluid">
+      </div>
+      <div class="col-lg-6">
+        <div class="room_details pe-md-4">
+          <h1 class="my-3 my-sm-4"><a href="yakandyeti.html" class="text-decoration-none">Yak and Yeti Bar</a></h1>
+          <p class="overflow-hidden" style="text-align:justify">Discover a relaxed and stylish setting at Yak & Yeti Bar, our cozy space accommodating up to 35 guests. Whether you start your morning with a refreshing drink or wind down after a long day, Yak & Yeti Bar offers the perfect spot to enjoy quality moments.
+</p>
+          <div class="room_button mt-5">
+            <div class="row">
+              <div class="col-md-6 d-flex flex-wrap align-items-center gap-3">
+                <a href="" class="text-decoration-none booking--btn d-none hide">View Menu</a>
+                <a href="yakandyeti.html" class="text-decoration-none booking--btn">Explore </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ </section>
+
+<!-- article section end -->
+
+  <!-- footer -->
+  <footer class="footer-section">
+<!-- ajax footer -->
+  </footer>
+
+  <!-- footer end -->
+
+
+
+
+
+
+
+  <!-- script -->
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script> -->
+     <script src="assets/js/jquery.min.js"></script>
+     <script src="assets/js/bootstrap.bundle.min.js"></script>
+ <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/owl.carousel.min.js"></script>
+  <script src="assets/js/moment.js"></script>
+<script src="assets/js/jquery.validate.min.js"></script>
+<script src="assets/js/daterangepicker.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
+  <script src="assets/js/custom.js"></script>
+  <!-- script -->
+
+</body>
+
+</html>

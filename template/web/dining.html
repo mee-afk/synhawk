@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dining</title>
+    <!-- custom css  -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <!-- font awsome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/jquery-ui.min.css">
+
+    <style>
+      body {
+        font-family: 'Georgia', serif;
+        padding: 2rem;
+      }
+
+      .welcome-text {
+        color: #cc9966;
+        font-family: 'Cursive', sans-serif;
+        font-size: 1.5rem;
+      }
+
+      .banner-header {
+        padding-top: 140px;
+        height: 50vh;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      @media (min-width: 768px) {
+        .banner-header {
+          height: 100vh;
+        }
+      }
+
+      .amenity-icon {
+        /*color: #fd7e14;*/
+        color: #dcb57e;
+        margin-right: 8px;
+      }
+
+
+
+      .hover-scale {
+        transition: transform 0.5s ease;
+      }
+
+      .hover-scale:hover {
+        transform: scale(1.1);
+      }
+
+      .transition-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .transition-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25) !important;
+      }
+
+      .featured-badge {
+        top: 1rem;
+        right: 1rem;
+      }
+
+      ul.list-unstyled li.d-flex {
+        align-items: center;
+      }
+
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 1050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: white;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .lightbox-counter {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+      }
+
+      /* Scoped only to .signature-restaurant-modal */
+      .signature-restaurant-modal .modal-content {
+        background-color: #fffaf6;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .signature-restaurant-modal .restaurant-header {
+        /*background-color: #2c2c2c;*/
+        background-color: #cc9966 !important;
+        color: white;
+      }
+
+      .signature-restaurant-modal .restaurant-body p {
+        line-height: 1.6;
+      }
+
+      .signature-restaurant-modal .restaurant-info-list .list-group-item {
+        background-color: transparent;
+        border: none;
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+
+  <body class="home-page gallery p-0 bg-light">
+    <!-- navbar section -->
+    <header class="header_wrapper w-100 z-3">
+      <nav class="navbar navbar-expand-lg px-5 navbar-transparent position-absolute top-0 start-0 w-100 transition">
+        <div class="container-fluid">
+          <a class="navbar-brand text-white" href="index.html">
+            <img src="../images/crown.jpg" class="img-fluid logo mx-3" alt="logo" />Hostily
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars-staggered text-white"></i>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav menu-navbar-nav">
+              <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/about-us.html">About Us</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/gallery.html">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/facilities.html">Facilities</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/blog.html">Blog</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/rooms.html">Rooms</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/dining.html">Dining</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/halls.html">Event Halls</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/contact-us.html">Contact</a></li>
+            </ul>
+            <!-- Mobile Book Now -->
+            <div class="book-button d-lg-none mt-3 text-center w-100">
+              <a class="btn btn-fill text-white px-4 py-2" href="#">
+                BOOK NOW <i class="fa-solid fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Desktop Book Now -->
+          <div class="book-button d-none d-lg-flex align-items-center">
+            <a class="btn btn-fill text-white d-flex align-items-center justify-content-center" href="#"
+              id="new__book-styling">
+              BOOK NOW <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+
+    <!-- navbar section end -->
+
+    <!-- banner section -->
+    <section class="banner-header bg-fixed bg-img" data-overlay-dark="5"
+      style="background-image: url(../images/dining.jpg);">
+      <!-- <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <div class="title fw-normal">Exquisite Dining Experience</div>
+          </div>
+        </div>
+      </div> -->
+      <div
+        class="container h-100 position-relative z-1 d-flex flex-column justify-content-center align-items-center text-center px-4">
+        <h1 class="text-white display-4 fw-bold mb-4">Exquisite Dining Experience</h1>
+        <p class="text-white fs-5 mb-0 mx-auto" style="max-width: 600px;">
+          Indulge in culinary delights at our award-winning restaurants and bars
+        </p>
+      </div>
+    </section>
+
+    <!-- Culinary Experience Section -->
+    <section class="bg-white  py-5">
+      <div class="container py-4 px-4 my-5">
+
+      </div>
+    </section>
+
+
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="display-5 fw-bold text-dark mb-4">A Culinary Journey</h2>
+        <p class="text-muted mb-4">
+          At Serene Hotel, we believe dining is an integral part of your
+          stay. Our culinary team, led by award-winning Executive Chef
+          Michael Laurent, is dedicated to creating memorable gastronomic
+          experiences that showcase local ingredients and global techniques.
+        </p>
+        <p class="text-muted mb-4">
+          From farm-fresh produce to sustainably sourced seafood, we
+          carefully select the finest ingredients to craft dishes that
+          delight the senses and nourish the body. Each of our dining venues
+          offers a unique atmosphere and menu, ensuring there's something to
+          satisfy every craving.
+        </p>
+        <!-- <div class="d-flex align-items-center">
+              <img
+                src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=880&q=80"
+                alt="Executive Chef" class="rounded-circle me-3" width="64" height="64">
+              <div>
+                <p class="fw-medium mb-0 text-dark">Michael Laurent</p>
+                <p class="small text-muted">Executive Chef</p>
+              </div>
+            </div> -->
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <img
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+              alt="Culinary creation" class="img-fluid rounded shadow hover-scale"
+              style="height: 250px; width: 100%; object-fit: cover;">
+          </div>
+          <div class="col-6">
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80"
+              alt="Food preparation" class="img-fluid rounded shadow hover-scale"
+              style="height: 250px; width: 100%; object-fit: cover;">
+          </div>
+          <div class="col-6">
+            <img
+              src="https://images.unsplash.com/photo-1607330289024-1535c6b4e1c1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80"
+              alt="Culinary ingredients" class="img-fluid rounded shadow hover-scale"
+              style="height: 250px; width: 100%; object-fit: cover;">
+          </div>
+          <div class="col-6">
+            <img
+              src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80"
+              alt="Plated dish" class="img-fluid rounded shadow hover-scale"
+              style="height: 250px; width: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Dining Options Section -->
+    <section class="py-5  bg-light">
+      <div class="container py-4 px-4 my-5">
+        <div class="text-center mb-5">
+          <h2 class="display-5 fw-bold text-dark mb-3">Our Restaurants & Bars</h2>
+          <p class="text-muted mx-auto" style="max-width: 700px;">
+            From casual to fine dining, our diverse venues offer exceptional
+            culinary experiences to satisfy every palate and occasion.
+          </p>
+        </div>
+        <div class="row g-4">
+          <!-- Restaurant Cards  -->
+          <div class="col-md-4">
+            <div class="card h-100 border-1 shadow-sm overflow-hidden transition-all transition-hover">
+              <div class="position-relative item cursor pointer" style="height: 250px; cursor: pointer;">
+                <img
+                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                  class="card-img-top h-100 w-100 object-fit-cover cursor-pointer hover-scale view-more"
+                  alt="Restaurant" onclick="openLightbox(0)">
+                <img src="../images/viewmore-bg-removed.png" class="view-more-overlay cursor-pointer" alt="View More" />
+                <!-- <i class="bi bi-stack view-more-overlay text-danger"></i> -->
+                <!-- <i class="fa-solid fa-layer-group view-more-overlay text-white"></i>
+                -->
+                <span class="view-more-overlay" style="font-size: 15px;  color: white; top: 95%; left:91%">view
+                  all
+                  images</span>
+
+              </div>
+
+              <div class="card-body">
+                <div class="restaurant-info" data-bs-toggle="modal" data-bs-target="#restaurantDetailModal"
+                  style="cursor: pointer;">
+                  <h3 class="card-title fs-3 fw-bold">The Signature Restaurant</h3>
+                  <div class="d-flex align-items-center text-muted mb-3">
+                    <i class="bi bi-egg-fried text-warning me-2"></i>
+                    <span>Contemporary French</span>
+                  </div>
+                  <p class="card-text text-muted mb-4">
+                    Our flagship restaurant offering innovative French cuisine with locally sourced ingredients.
+                  </p>
+                </div>
+                <div class="border-top pt-3">
+                  <div class="d-flex align-items-center text-muted mb-2">
+                    <i class="bi bi-clock text-warning me-2"></i>
+                    <span>6:00 PM - 10:30 PM</span>
+                  </div>
+                  <div class="d-flex align-items-center text-muted">
+                    <i class="bi bi-people text-warning me-2"></i>
+                    <span> Occupancy: 30 people</span>
+                  </div>
+                </div>
+                <div class="d-flex gap-3 mt-4">
+                  <button data-bs-toggle="modal" data-bs-target="#reservationModal"
+                    class="btn btn-fill text-white flex-grow-1">Reserve a
+                    Table</button>
+                  <button class="btn btn-nofill flex-grow-1">View Menu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+
+
+
+        </div>
+      </div>
+      <!-- Lightbox -->
+      <div class="lightbox d-none" id="lightbox">
+        <button class="lightbox-close bg-transparent border-0" onclick="closeLightbox()">
+          <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" onclick="prevImage()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="w-100 h-100 d-flex align-items-center justify-content-center">
+          <img id="lightboxImage" src="" alt="" class="img-fluid" style="max-height: 80vh;">
+        </div>
+        <button class="lightbox-nav lightbox-next" onclick="nextImage()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox-counter" id="lightboxCounter">1 / 4</div>
+      </div>
+    </section>
+
+    <!-- Dining Amenities Section -->
+    <section class="py-5 bg-white">
+      <div class="container py-4 my-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h2 class="text-center display-5 fw-bold mb-5">Dining Amenities & Services</h2>
+            <div class="card shadow-lg">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img
+                    src="https://images.unsplash.com/photo-1592861956120-e524fc739696?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                    alt="Dining Amenities" class="img-fluid h-100 w-100 object-fit-cover">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body p-4 p-lg-5">
+                    <div class="row">
+                      <!-- Amenities List -->
+                      <div class="col-sm-6">
+                        <ul class="list-unstyled amenities">
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Private dining rooms</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Chef's table experience</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Wine pairing menus</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Seasonal tasting menus</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Live Music</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Complimentary Toiletries</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Comfortable Chairs</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Work Desk</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <ul class="list-unstyled amenities">
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Outdoor terrace seating</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Sommelier service</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Dietary accommodations</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Valet parking</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Air Conditioning</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Slippers</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Free Wi-Fi</span>
+                          </li>
+                          <li class="mb-3 d-flex">
+                            <i class="fas fa-check-circle amenity-icon me-2"></i>
+                            <span class="text-muted">Bar & Lounge</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Dining Section -->
+    <!-- <section class="py-5">
+      <div class="container py-4 px-4">
+        <div class="text-center mb-5">
+          <h2 class="display-5 fw-bold text-dark mb-3">Private Dining & Events</h2>
+          <p class="text-muted mx-auto" style="max-width: 700px;">
+            Create unforgettable moments with customized menus and exclusive
+            spaces for your special occasions
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden">
+              <div style="height: 200px; overflow: hidden;">
+                <img
+                  src="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                  alt="Private Dining" class="img-fluid w-100 h-100 object-fit-cover hover-scale">
+              </div>
+              <div class="card-body">
+                <h3 class="card-title fs-5 fw-bold">The Conservatory</h3>
+                <div class="d-flex align-items-center text-warning mb-3">
+                  <i class="bi bi-people me-2"></i>
+                  <span class="small">Up to 20 guests</span>
+                </div>
+                <p class="card-text text-muted mb-4">
+                  A sun-filled space with panoramic views, perfect for intimate gatherings.
+                </p>
+                <button class="btn btn-dark w-100">Inquire About This Space</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 bg-warning bg-opacity-10 rounded-3 p-5 text-center">
+          <h3 class="fs-3 fw-bold text-dark mb-3">Custom Events</h3>
+          <p class="text-muted mb-4 mx-auto" style="max-width: 700px;">
+            Whether you're planning an intimate dinner, corporate function, or
+            celebrating a special occasion, our events team can create a
+            customized experience tailored to your needs.
+          </p>
+          <button class="btn btn-warning text-white px-5">Contact Our Events Team</button>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Reservation Section -->
+    <section class="bg-light py-5 " id="reservation">
+
+
+      <!-- Scrollable modal -->
+
+      <!-- reservation form Modal -->
+      <div class="modal fade" id="reservationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+          <div class="modal-content">
+            <div class="modal-body p-0">
+              <div class="container py-4 px-4">
+                <div class="row justify-content-center">
+
+                  <div class="col-lg-12">
+                    <!-- <button type="button" class="btn-close btn-close" data-bs-dismiss="modal"
+                      aria-label="Close"></button> -->
+                    <div class="position-relative">
+                      <button type="button"
+                        class="btn-close lightbox-close btn-close-dark position-absolute top-0 end-0 m-2"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="bg-white rounded-3 shadow-lg p-4 p-md-5" style="background-color: #f5eee1!important;">
+
+
+
+
+                      <div class="text-center mb-5">
+                        <h2 class="display-5 fw-bold text-dark mb-2">Reserve Your Table</h2>
+                        <p class="text-muted">
+                          Secure your dining experience at one of our exceptional venues
+                        </p>
+                      </div>
+                      <form class="row g-4">
+                        <!-- Your entire form content stays unchanged -->
+                        <!-- ... all form fields exactly as before ... -->
+
+                        <div class="col-md-6">
+                          <label class="form-label">Full Name</label>
+                          <input type="text" class="form-control bg-light" placeholder="your full name">
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label">Guests</label>
+                          <div class="input-group bg-light">
+                            <span class="input-group-text"><i class="bi bi-people"></i></span>
+                            <input type="number" min="1" class="form-control bg-light" placeholder="no. of guests">
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label">Email</label>
+                          <input type="email" class="form-control bg-light" placeholder="abc@xyz.com">
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label">Number</label>
+                          <input type="tel" placeholder="+977-123465798" class="form-control bg-light">
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label">Date</label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                            <input type="date" class="form-control bg-light">
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label">Time</label>
+                          <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                            <input type="time" class="form-control bg-light" step="900" min="6:00" max="22:00">
+                          </div>
+                        </div>
+
+                        <div class="col-12">
+                          <label class="form-label">Special Requests (Optional)</label>
+                          <textarea class="form-control bg-light" rows="3"
+                            placeholder="Please let us know if you have any special requests or dietary requirements..."></textarea>
+                        </div>
+                        <div class="col-12 text-center">
+                          <button type="submit" class="btn btn-fill text-white px-5 py-3">Find a Table</button>
+                        </div>
+                        <div class="col-12 text-center text-muted small mt-3">
+                          <p class="mb-0">
+                            For larger gatherings or special event bookings, kindly contact us at +1 (555) 123-4567.
+                          </p>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div> <!-- .container -->
+            </div> <!-- .modal-body -->
+          </div> <!-- .modal-content -->
+        </div> <!-- .modal-dialog -->
+      </div> <!-- .modal -->
+
+      <!-- restaurant description modal -->
+      <!-- <div class="modal fade" id="restaurantDetailModal" tabindex="-1" aria-labelledby="restaurantDetailLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title fw-bold" id="restaurantDetailLabel">The Signature Restaurant</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p>
+                Welcome to The Signature Restaurant – our flagship dining experience offering contemporary French
+                cuisine
+                curated by award-winning chefs. Every dish is prepared with locally sourced, seasonal ingredients to
+                bring
+                out rich and refined flavors. The ambiance is elegant yet welcoming, making it perfect for both intimate
+                dinners and special occasions.
+              </p>
+              <ul>
+                <li>Chef: Jean-Luc Moreau</li>
+                <li>Dress Code: Smart Casual</li>
+                <li>Seating Capacity: 30 guests</li>
+                <li>Available for private events</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <!-- Restaurant Detail Modal -->
+      <div class="modal fade signature-restaurant-modal" id="restaurantDetailModal" tabindex="-1"
+        aria-labelledby="restaurantDetailLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="modal-header restaurant-header bg-dark text-white py-3">
+              <h5 class="modal-title fw-bold" id="restaurantDetailLabel">🍷 The Signature Restaurant</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                aria-label="Close"></button>
+            </div>
+            <div class="modal-body restaurant-body p-4">
+              <div class="mb-3">
+                <p class="lead text-muted">
+                  Welcome to <strong>The Signature Restaurant</strong> – our flagship dining destination where elegance
+                  meets culinary excellence.
+                  Specializing in contemporary French cuisine, each dish is a celebration of artistry and innovation,
+                  meticulously curated by our award-winning chefs.
+                  We pride ourselves on using only the finest locally sourced, seasonal ingredients, ensuring every
+                  plate is fresh, flavorful, and inspired by nature’s bounty.
+                  Whether you're savoring a delicate appetizer, indulging in a rich main course, or finishing with a
+                  handcrafted dessert, your experience is designed to be nothing short of exceptional.
+                  The intimate ambiance, impeccable service, and panoramic views create the perfect setting for romantic
+                  dinners, business engagements, and unforgettable celebrations.
+                </p>
+
+                <p class="text-muted">
+                  The ambiance is elegant yet welcoming, making it perfect for both intimate dinners and special
+                  celebrations.
+                </p>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <ul
+                    class="list-group list-group-flush restaurant-info-list border-start border-4 border-warning rounded-start">
+                    <li class="list-group-item"><strong>👨‍🍳 Chef:</strong> Vinsmoke Sanji</li>
+                    <li class="list-group-item"><strong>⏰ Hours:</strong> 6:00 PM – 11:00 PM</li>
+                    <li class="list-group-item"><strong>🪑 Seating Capacity:</strong> 30 guests</li>
+                    <li class="list-group-item"><strong>📍 Location:</strong> Level 5, Ocean View Wing</li>
+                    <li class="list-group-item"><strong>📅 Private Events:</strong> Available</li>
+                  </ul>
+                </div>
+                <div class="col-md-6 d-flex align-items-center justify-content-center">
+                  <img src="../images/dining.jpg" alt="The Signature Restaurant" class="img-fluid rounded shadow-sm" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </section>
+
+    <!-- footer section -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+      <div class="container-fluid px-3 px-md-5">
+        <div class="row p-3 p-md-5 mx-md-5 justify-content-between">
+          <!-- About Us -->
+          <div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 px-md-5" tyle="max-width: 300px;">
+            <h6 class="mb-5 fs-4 footer--text_heading">About Us</h6>
+            <ul class="list-unstyled quick--links" style="max-width: 300px;">
+              <li>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla vel voluptatibus ratione sed quidem
+                  odit,
+                  laborum saepe recusandae quisquam..</p>
+              </li>
+              <li><i class="fa-solid fa-phone me-2"></i>(+01) 123 456 789</li>
+              <li><i class="fa-regular fa-envelope me-2"></i>info@hostelly.com</li>
+              <li><i class="fa-solid fa-location-dot me-2"></i>123 Street, City, Country</li>
+            </ul>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0 ">
+            <h6 class="mb-5 fs-4 footer--text_heading">Quick Links</h6>
+            <ul class="list-unstyled quick--links">
+              <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+              <li><a href="#" class="text-white text-decoration-none">About us</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Reservation</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Attractive Spots</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Latest Blogs</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Contact us</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+            <h6 class="mb-5 fs-4 footer--text_heading">Our Services</h6>
+            <ul class="list-unstyled quick--links">
+              <li><a href="#" class="text-white text-decoration-none">Room Service</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Food & Drinks</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Spa & Wellness</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Gym & Fitness</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Swimming Pool</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Event Hosting</a></li>
+            </ul>
+          </div>
+
+          <!-- Subscribe -->
+          <div class="col-12 col-sm-6 col-lg-4 " style="max-width: 300px;">
+            <h6 class="mb-5 fs-4 footer--text_heading">Subscribe</h6>
+            <p class="mb-4">Get our exclusive offers</p>
+            <form class="d-flex flex-column flex-sm-row mb-4" style="max-width: 300px;">
+              <input type="email" class="form-control rounded-end-0 mb-2 mb-sm-0" placeholder="Email">
+              <button class="btn btn-fill rounded-start-0 rounded-end-2">→</button>
+            </form>
+            <div>
+              <a href="#" class="text-white me-2"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="text-white me-2"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="text-white me-2"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="text-white"><i class="fa-brands fa-google"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-width horizontal line -->
+        <hr class="border-light mx-0">
+
+        <!-- Footer Bottom Section -->
+        <div class="container-fluid px-3 py-1 px-md-5">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-center px-md-5 mx-md-5 ">
+            <p class="mb-2 mb-md-0 text-center text-md-start">&copy; 2025 Hostelly. All rights reserved.</p>
+
+            <ul class="d-flex flex-wrap justify-content-center list-unstyled gap-3 mb-0">
+              <li><a href="#home" class="btn text-white btn-sm px-3">Home</a></li>
+              <li><a href="#rooms" class="btn text-white btn-sm px-3">Rooms</a></li>
+              <li><a href="#about" class="btn text-white btn-sm px-3">About Us</a></li>
+              <li><a href="#services" class="btn text-white btn-sm px-3">Services</a></li>
+              <li><a href="#gallery" class="btn text-white btn-sm px-3">Gallery</a></li>
+              <li><a href="#contact" class="btn text-white btn-sm px-3">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+
+
+    <!-- bootstrap js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- navbar js -->
+    <script src="../js/navbar.js"></script>
+
+
+    <script>
+      // Smooth scroll for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+    </script>
+    <!-- js for active filter buttons -->
+
+    <script>
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    </script>
+    <script src="/js/navbar.js"></script>
+
+
+
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+
+
+    <script>
+      // Room images for lightbox
+      const roomImages = [
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "../images/luxury-room-2.jpg",
+        "../images/luxury-room1.jpg",
+
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+      ];
+
+      let currentImageIndex = 0;
+
+      // Lightbox functions
+      function openLightbox(index) {
+        currentImageIndex = index;
+        updateLightboxImage();
+        $('#lightbox').removeClass('d-none');
+        $('body').css('overflow', 'hidden');
+      }
+
+      function closeLightbox() {
+        $('#lightbox').addClass('d-none');
+        $('body').css('overflow', 'auto');
+      }
+
+      function prevImage() {
+        currentImageIndex = (currentImageIndex - 1 + roomImages.length) % roomImages.length;
+        updateLightboxImage();
+      }
+
+      function nextImage() {
+        currentImageIndex = (currentImageIndex + 1) % roomImages.length;
+        updateLightboxImage();
+      }
+
+      function updateLightboxImage() {
+        $('#lightboxImage').attr('src', roomImages[currentImageIndex]);
+        $('#lightboxCounter').text(`${currentImageIndex + 1} / ${roomImages.length}`);
+      }
+    </script>
+
+
+
+
+
+  </body>
+
+</html>

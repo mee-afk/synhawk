@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+   <jcms:site:seotitle/>
+
+    <!-- Fevicon -->
+    <jcms:site:fevicon/>
+    <!-- Bootstrap CSS -->
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'>
+    <!-- css -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+      /* Custom CSS */
+      body {
+        font-family: 'Georgia', serif;
+      }
+
+
+
+      .back-nav {
+        /* padding-top: 140px !important; */
+        padding-top: 88px !important;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      .room-title {
+        font-size: 2.5rem;
+      }
+
+      @media (max-width: 767.98px) {
+        .room-title {
+          font-size: 2rem;
+        }
+      }
+
+      .room-feature {
+        color: #6c757d;
+      }
+
+      .room-feature i {
+        /*color: #fd7e14;*/
+        color: #dcb57e;
+        margin-right: 5px;
+      }
+
+      .room-gallery-main {
+        height: 400px;
+      }
+
+      .room-gallery-thumb {
+        height: 180px;
+      }
+
+      @media (max-width: 991.98px) {
+        .room-gallery-main {
+          height: 300px;
+        }
+
+        .room-gallery-thumb {
+          height: 140px;
+        }
+      }
+
+      .amenity-icon {
+        /*color: #fd7e14;*/
+        color: #dcb57e;
+        margin-right: 8px;
+      }
+
+      .sticky-sidebar {
+        position: sticky;
+        top: 140px;
+
+      }
+
+      .hover-scale {
+        transition: transform 0.5s ease;
+      }
+
+      .hover-scale:hover {
+        transform: scale(1.075);
+      }
+
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 1050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: white;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .lightbox-counter {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+      }
+
+      .related-room-img {
+        width: 120px;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+
+  
+    <!-- navbar section -->
+    <jcms:module:header/>
+
+    <!-- back nav -->
+    <jcms:module:sub-package-backNav/>
+
+    <!-- Main Content -->
+    <main class="bg-white pb-5">
+      <div class="container py-5">
+
+         <jcms:module:sub-package-detail/>
+        </div>
+        </main>
+
+          
+        
+
+   
+
+    <!-- footer section -->
+    <jcms:module:my-footer/>
+
+    <!-- Lightbox -->
+    <div class="lightbox d-none" id="lightbox">
+      <button class="lightbox-close" onclick="closeLightbox()">
+        <i class="fas fa-times"></i>
+      </button>
+      <button class="lightbox-nav lightbox-prev" onclick="prevImage()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="w-100 h-100 d-flex align-items-center justify-content-center">
+        <img id="lightboxImage" src="" alt="" class="img-fluid" style="max-height: 80vh;">
+      </div>
+      <button class="lightbox-nav lightbox-next" onclick="nextImage()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="lightbox-counter" id="lightboxCounter">1 / 4</div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'></script>
+    <!-- jQuery -->
+    <script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
+
+    <script src="assets/js/navbar.js"></script>
+    <script>
+      // Room images for lightbox
+      const roomImages = [
+        "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "../images/luxury-room-2.jpg",
+        "../images/luxury-room1.jpg",
+
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+      ];
+
+      let currentImageIndex = 0;
+
+      // Lightbox functions
+      function openLightbox(index) {
+        currentImageIndex = index;
+        updateLightboxImage();
+        $('#lightbox').removeClass('d-none');
+        $('body').css('overflow', 'hidden');
+      }
+
+      function closeLightbox() {
+        $('#lightbox').addClass('d-none');
+        $('body').css('overflow', 'auto');
+      }
+
+      function prevImage() {
+        currentImageIndex = (currentImageIndex - 1 + roomImages.length) % roomImages.length;
+        updateLightboxImage();
+      }
+
+      function nextImage() {
+        currentImageIndex = (currentImageIndex + 1) % roomImages.length;
+        updateLightboxImage();
+      }
+
+      function updateLightboxImage() {
+        $('#lightboxImage').attr('src', roomImages[currentImageIndex]);
+        $('#lightboxCounter').text(`${currentImageIndex + 1} / ${roomImages.length}`);
+      }
+
+      // Booking form functions
+      function setGuests(count) {
+        $('#guestsCount').text(count + (count === 1 ? ' Guest' : ' Guests'));
+        $('#guestsDropdown').text(count + (count === 1 ? ' Guest' : ' Guests'));
+      }
+
+      // Date picker logic
+      $(document).ready(function () {
+        // Enable check-out when check-in is selected
+        $('#checkInDate').change(function () {
+          const checkInDate = new Date($(this).val());
+          if (checkInDate) {
+            const minCheckOutDate = new Date(checkInDate);
+            minCheckOutDate.setDate(minCheckOutDate.getDate() + 1);
+
+            $('#checkOutDate').prop('disabled', false);
+            $('#checkOutDate').attr('min', minCheckOutDate.toISOString().split('T')[0]);
+
+            // If check-out is before min date, reset it
+            const checkOutDate = new Date($('#checkOutDate').val());
+            if (checkOutDate && checkOutDate < minCheckOutDate) {
+              $('#checkOutDate').val('');
+            }
+          } else {
+            $('#checkOutDate').prop('disabled', true);
+            $('#checkOutDate').val('');
+          }
+          calculatePrice();
+        });
+
+        // Calculate price when dates change
+        $('#checkOutDate').change(function () {
+          calculatePrice();
+        });
+      });
+
+      function calculatePrice() {
+        const checkIn = $('#checkInDate').val();
+        const checkOut = $('#checkOutDate').val();
+
+        if (checkIn && checkOut) {
+          const start = new Date(checkIn);
+          const end = new Date(checkOut);
+          const diffTime = Math.abs(end - start);
+          const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+          const pricePerNight = 189;
+          const subtotal = pricePerNight * nights;
+          const tax = subtotal * 0.12;
+          const total = subtotal + tax;
+
+          $('#nightsCount').text(nights);
+          $('#subtotal').text(subtotal.toFixed(2));
+          $('#taxes').text(tax.toFixed(2));
+          $('#total').text(total.toFixed(2));
+
+          $('#priceCalculation').removeClass('d-none');
+        } else {
+          $('#priceCalculation').addClass('d-none');
+        }
+      }
+    </script>
+  </body>
+
+</html>

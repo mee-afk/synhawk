@@ -1,0 +1,12 @@
+norml  font
+work sans
+400
+14px;
+
+@import url('https://fonts.googleapis.com/css2?family=Elsie:wght@400;900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+  font-family: "Elsie",sans-serif;
+font-family: "Work Sans", sans-serif;
+
+
+font size 48px for large font size

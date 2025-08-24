@@ -1,0 +1,24 @@
+[14-Jul-2025 19:51:51 UTC] PHP Warning:  mysqli_connect(): (HY000/2002): Resource temporarily unavailable in /home/acehotel/templebellnepal.com/includes/database.php on line 23
+[14-Jul-2025 19:51:51 UTC] PHP Warning:  mysqli_error() expects parameter 1 to be mysqli, bool given in /home/acehotel/templebellnepal.com/includes/database.php on line 25
+[14-Jul-2025 19:51:51 UTC] PHP Warning:  mysqli_connect(): (HY000/2002): Resource temporarily unavailable in /home/acehotel/templebellnepal.com/includes/database.php on line 23
+[14-Jul-2025 19:51:51 UTC] PHP Warning:  mysqli_error() expects parameter 1 to be mysqli, bool given in /home/acehotel/templebellnepal.com/includes/database.php on line 25
+[14-Jul-2025 19:51:51 UTC] PHP Warning:  mysqli_connect(): (HY000/2002): Resource temporarily unavailable in /home/acehotel/templebellnepal.com/includes/database.php on line 23
+[14-Jul-2025 19:51:51 UTC] PHP Warning:  mysqli_error() expects parameter 1 to be mysqli, bool given in /home/acehotel/templebellnepal.com/includes/database.php on line 25
+[14-Jul-2025 19:51:52 UTC] PHP Warning:  mysqli_connect(): (HY000/2002): Resource temporarily unavailable in /home/acehotel/templebellnepal.com/includes/database.php on line 23
+[14-Jul-2025 19:51:52 UTC] PHP Warning:  mysqli_error() expects parameter 1 to be mysqli, bool given in /home/acehotel/templebellnepal.com/includes/database.php on line 25
+[14-Jul-2025 19:51:52 UTC] PHP Warning:  mysqli_connect(): (HY000/2002): Resource temporarily unavailable in /home/acehotel/templebellnepal.com/includes/database.php on line 23
+[14-Jul-2025 19:51:52 UTC] PHP Warning:  mysqli_error() expects parameter 1 to be mysqli, bool given in /home/acehotel/templebellnepal.com/includes/database.php on line 25
+[14-Jul-2025 19:51:53 UTC] PHP Warning:  mysqli_connect(): (08004/1040): Too many connections in /home/acehotel/templebellnepal.com/includes/database.php on line 23
+[14-Jul-2025 19:51:53 UTC] PHP Warning:  mysqli_error() expects parameter 1 to be mysqli, bool given in /home/acehotel/templebellnepal.com/includes/database.php on line 25
+[16-Jul-2025 06:22:19 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 297
+[16-Jul-2025 06:22:19 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 298
+[19-Jul-2025 15:37:49 UTC] PHP Warning:  mysqli_connect(): (HY000/2002): Resource temporarily unavailable in /home/acehotel/templebellnepal.com/includes/database.php on line 23
+[19-Jul-2025 15:37:49 UTC] PHP Warning:  mysqli_error() expects parameter 1 to be mysqli, bool given in /home/acehotel/templebellnepal.com/includes/database.php on line 25
+[23-Jul-2025 22:21:45 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 297
+[23-Jul-2025 22:21:45 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 298
+[31-Jul-2025 06:12:47 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 297
+[31-Jul-2025 06:12:47 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 298
+[08-Aug-2025 02:10:22 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 297
+[08-Aug-2025 02:10:22 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 298
+[10-Aug-2025 02:40:46 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 297
+[10-Aug-2025 02:40:46 Asia/Kathmandu] PHP Notice:  Trying to get property 'list_image' of non-object in /home/acehotel/templebellnepal.com/includes/meta_tags.php on line 298

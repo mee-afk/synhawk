@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - Serene Hotel</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- css -->
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+      /* Custom CSS */
+      body {
+        font-family: 'Georgia', serif;
+      }
+
+
+
+      .back-nav {
+
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      .room-title {
+        font-size: 2.5rem;
+      }
+
+      @media (max-width: 767.98px) {
+        .room-title {
+          font-size: 2rem;
+        }
+      }
+
+      .room-feature {
+        color: #6c757d;
+      }
+
+      .room-feature i {
+        /*color: #fd7e14;*/
+        color: #dcb57e;
+        margin-right: 5px;
+      }
+
+      .room-gallery-main {
+        height: 400px;
+      }
+
+      .room-gallery-thumb {
+        height: 180px;
+      }
+
+      @media (max-width: 991.98px) {
+        .room-gallery-main {
+          height: 300px;
+        }
+
+        .room-gallery-thumb {
+          height: 140px;
+        }
+      }
+
+      .amenity-icon {
+        /*color: #fd7e14;*/
+        color: #dcb57e;
+        margin-right: 8px;
+      }
+
+      .sticky-sidebar {
+        position: sticky;
+        top: 140px;
+
+      }
+
+      .hover-scale {
+        transition: transform 0.5s ease;
+      }
+
+      .hover-scale:hover {
+        transform: scale(1.075);
+      }
+
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 1050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: white;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .lightbox-counter {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+      }
+
+      .related-room-img {
+        width: 120px;
+        height: 100%;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header -->
+
+    <header class="header_wrapper w-100 bg-white shadow-sm sticky-top z-3">
+      <nav class="navbar navbar-expand-lg px-xxl-5">
+        <div class="container-fluid">
+          <a class="navbar-brand text-dark" href="../index.html">
+            <img src="../images/crown.jpg" class="img-fluid logo mx-3" alt="logo" />
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav menu-navbar-nav">
+              <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/about-us.html">About Us</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/gallery.html" target="_blank">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/facilities.html">Facilities</a></li>
+              <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/rooms.html">Rooms</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/dining.html">Dining</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/halls.html">Event Halls</a></li>
+              <li class="nav-item"><a class="nav-link" href="../html/contact-us.html">Contact</a></li>
+            </ul>
+            <!-- Mobile Book Now -->
+            <div class="book-button d-lg-none mt-3 text-center w-100">
+              <a class="btn btn-fill text-white px-4 py-2" href="#">
+                BOOK NOW <i class="fa-solid fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Desktop Book Now -->
+          <div class="book-button d-none d-lg-flex align-items-center">
+            <a class="btn btn-fill text-white d-flex align-items-center justify-content-center" href="#"
+              id="new__book-styling">
+              BOOK NOW <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- banner section -->
+    <section class="banner-header bg-fixed bg-img" data-overlay-dark="5"
+      style="background-image: url(../images/hotel-background.jpg);">
+      <div
+        class="container h-100 position-relative z-1 d-flex flex-column justify-content-center align-items-center text-center px-4">
+        <h1 class="text-white display-4 fw-bold ">Grand Hotel Blogs</h1>
+        <p class="text-white fs-5 mb-0 mx-auto" style="max-width: 600px;">
+          Stories, insights, and inspirations from our world of luxurious hospitality.
+        </p>
+      </div>
+    </section>
+    <!-- Back Navigation -->
+    <div class="back-nav py-3">
+      <div class="container">
+        <a href="blog.html" class="text-decoration-none text-secondary">
+          <i class="fas fa-arrow-left me-2"></i>Back to all articles
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="bg-white pb-5">
+      <div class="container py-5">
+
+
+        <!-- Blog Section -->
+        <div class="row g-4">
+          <!-- Blog Details -->
+          <div class="col-lg-8 col-md-12 col-sm-12 content-side">
+            <div class="blog-details-content">
+              <div class="news-block-one">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img
+                        src="https://mayurstay.com/brihatproperty/project/images/blog/yyZCK-Interior-Trends.webp"
+                        alt="">
+                    </figure>
+                  </div>
+                  <div class="lower-content pb-0">
+                    <div class="border-bottom">
+                      <h3>यस सिजनको लागि आन्तरिक प्रवृत्तिहरू</h3>
+                      <span class=" text-muted">
+                        Posted Date: 19 May 2018
+                      </span>
+                    </div>
+                    <div class="text mt-4">
+
+                      <p class="">
+                        In today&rsquo;s world the interior style and style in home accessories is one of the most
+                        talked about topic. ~ Niva Shrestha (Engineer at Brihat Group)</p>
+                      <p class="">
+                        In today&rsquo;s world the interior style and style in home accessories is one of the most
+                        talked about topic. There are various trends for each seasons. With the approaching
+                        summer-spring season, here are few of the trend that can be enjoyed by everyone.</p>
+                      <p class="">
+                        One of the most loved feature of each time would be decorating your home with the use of
+                        fringing, furry, tassels and feathers on cushions, wall hangings, throws, rugs and
+                        accessories. This trend will add a wonderful handmade quality to each room.</p>
+                      <p class="">
+                        Geometric shapes have been capturing the interest of interior designers since long. The
+                        geometric print on cushions and rugs are loved by all. This season we will see more of
+                        this trend in tiles, wallpapers and art. The bold use on the wall will have striking
+                        effect. Use textures to layer the look and don&#39;t be afraid to team patterns and
+                        stripes together.</p>
+                      <p class="">
+                        Green, is the new trend seen on each product these days and interior is not an exception.
+                        The use of houseplant will not only have health beneficial but the space will look
+                        merrier, happy and of course, green. Team up the lovely plant with some chairs, lights and
+                        rugs to add more interest in your normal looking rooms.</p>
+                      <p class="">
+                        You have seen this style in the salon last year on many of the beautiful hairs and
+                        upcoming years will see this style in home d&eacute;cor. Most likely, this will hit from
+                        cushions, rugs to beddings to wall colors. Once the color is chosen, co-ordinate with
+                        right accessories and prints to create stylish d&eacute;cor.</p>
+                      <p class="">
+                        In home interior not all the gold are old. Metallic shades are in the trend especially the
+                        GOLD. This color brings elegance and sophisticated look together with the sense of
+                        decency. It can be found in the door knobs, handles, frames, lamps, mirror, lights, and
+                        legs of your favorite tables.</p>
+                      <p class="">
+                        This trend is all about mixing bright colors together. There should not be more than two
+                        bold colors to start your d&eacute;cor with and use neutrals to complete the rest of the
+                        look. This style can help you to express your personal style easily.</p>
+                      <p class="">
+                        This trend has always help to achieve the most decent look. The neutrals do not always
+                        have to be boring, mixing it with the bold accessories will get that look in your style.
+                        Lastly, the best thing about neutrals is, you never get tired of it.</p>
+                      <p class="">
+                        In home interior not all the gold are old. Metallic shades are in the trend especially the
+                        GOLD. This color brings elegance and sophisticated look together with the sense of
+                        decency. It can be found in the door knobs, handles, frames, lamps, mirror, lights, and
+                        legs of your favorite tables.</p>
+                      <p class="">
+                        This trend is all about mixing bright colors together. There should not be more than two
+                        bold colors to start your d&eacute;cor with and use neutrals to complete the rest of the
+                        look. This style can help you to express your personal style easily.</p>
+                      <p class="">
+                        This trend has always help to achieve the most decent look. The neutrals do not always
+                        have to be boring, mixing it with the bold accessories will get that look in your style.
+                        Lastly, the best thing about neutrals is, you never get tired of it.</p>
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+
+
+          <!-- Booking Form Column -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm sticky-sidebar">
+              <div class="card-body">
+                <!-- <h3 class="h4 fw-bold mb-4">Book This Room</h3>
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="h4 fw-bold">$189</span>
+                    <span class="text-muted">per night</span>
+                  </div>
+                  <hr>
+                </div> -->
+                <form>
+                  <!-- Date Selection -->
+                  <!-- <div class="sidebar-widget social-widget">
+                    <div class="widget-title text-center">
+                      <h4><i class="fa-solid fa-share-from-square me-2"></i> Share on Social Media</h4>
+                    </div>
+                    <ul class="social-links clearfix d-flex justify-content-center">
+                      <li> <a
+                          href="http://www.facebook.com/share.php?caption=interior-trends-for-this-season&description=In today’s world the interior style and style in home accessories is one of the most talked about topic. ~ Niva Shrestha (Engineer at Brihat Group)&u=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season&picture=https://mayurstay.com/brihatproperty/project/images/blog/yyZCK-Interior-Trends.webp/"
+                          class="" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                      <li><a
+                          href="https://twitter.com/share?url=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season/&text=यस सिजनको लागि आन्तरिक प्रवृत्तिहरू"
+                          class="" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                      <li> <a
+                          href="https://www.linkedin.com/sharing/share-offsite/?url=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season"
+                          class="" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                    </ul>
+                  </div> -->
+
+                  <div class="sidebar-widget social-widget mt-4">
+                    <div class="widget-title text-center mb-3">
+                      <h4>
+                        <i class="fa-solid fa-share-from-square me-2"></i>
+                        Share on Social Media
+                      </h4>
+                    </div>
+
+                    <ul class="social-links list-unstyled d-flex justify-content-center gap-3">
+                      <li>
+                        <a href="http://www.facebook.com/share.php?caption=interior-trends-for-this-season&description=In today’s world the interior style and style in home accessories is one of the most talked about topic. ~ Niva Shrestha (Engineer at Brihat Group)&u=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season&picture=https://mayurstay.com/brihatproperty/project/images/blog/yyZCK-Interior-Trends.webp/"
+                          target="_blank" aria-label="Share on Facebook" class="text-primary fs-5">
+                          <i class="fab fa-facebook-f"></i>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://twitter.com/share?url=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season/&text=यस सिजनको लागि आन्तरिक प्रवृत्तिहरू"
+                          target="_blank" aria-label="Share on Twitter" class="text-info fs-5">
+                          <i class="fab fa-twitter"></i>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season"
+                          target="_blank" aria-label="Share on LinkedIn" class="text-primary fs-5">
+                          <i class="fab fa-linkedin-in"></i>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Recent Posts -->
+                  <div class="bg-white p-5 rounded shadow-sm border border-light">
+                    <h3 class="h5 font-bold text-dark mb-4">
+                      Recent Posts
+                    </h3>
+                    <div class="d-flex flex-column gap-3">
+                      <!-- Post 1 -->
+                      <div class="d-flex align-items-center">
+                        <div class="rounded overflow-hidden flex-shrink-0" style="width: 64px; height: 64px;">
+                          <img
+                            src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                            alt="Summer Jazz Nights on the Terrace" class="w-100 h-100 object-cover">
+                        </div>
+                        <div class="ms-3">
+                          <h4 class="fs-6 fw-medium text-dark mb-1"
+                            style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                            Summer Jazz Nights on the Terrace
+                          </h4>
+                          <p class="text-muted small mb-0">Jun 2, 2023</p>
+                        </div>
+                      </div>
+
+                      <!-- Post 2 -->
+                      <div class="d-flex align-items-center">
+                        <div class="rounded overflow-hidden flex-shrink-0" style="width: 64px; height: 64px;">
+                          <img
+                            src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1313&q=80"
+                            alt="Sustainable Luxury: Our Eco-Friendly Initiatives" class="w-100 h-100 object-cover">
+                        </div>
+                        <div class="ms-3">
+                          <h4 class="fs-6 fw-medium text-dark mb-1"
+                            style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                            Sustainable Luxury: Our Eco-Friendly Initiatives
+                          </h4>
+                          <p class="text-muted small mb-0">Apr 22, 2023</p>
+                        </div>
+                      </div>
+
+                      <!-- Post 3 -->
+                      <div class="d-flex align-items-center">
+                        <div class="rounded overflow-hidden flex-shrink-0" style="width: 64px; height: 64px;">
+                          <img
+                            src="https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                            alt="The Perfect Weekend Itinerary in the City" class="w-100 h-100 object-cover">
+                        </div>
+                        <div class="ms-3">
+                          <h4 class="fs-6 fw-medium text-dark mb-1"
+                            style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                            The Perfect Weekend Itinerary in the City
+                          </h4>
+                          <p class="text-muted small mb-0">Mar 18, 2023</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+
+
+                  <!-- Book Button -->
+                  <!-- <button type="submit" class="btn btn-fill w-100 py-2">Reserve Now</button>
+                  <p class="text-center text-muted small mt-3">You won't be charged yet</p> -->
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- footer section -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+      <div class="container-fluid px-3 px-md-5">
+        <div class="row p-3 p-md-5 mx-md-5 justify-content-between">
+          <!-- About Us -->
+          <div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 px-md-5" tyle="max-width: 300px;">
+            <h6 class="mb-5 fs-4 footer--text_heading">About Us</h6>
+            <ul class="list-unstyled quick--links" style="max-width: 300px;">
+              <li>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla vel voluptatibus ratione sed quidem
+                  odit,
+                  laborum saepe recusandae quisquam..</p>
+              </li>
+              <li><i class="fa-solid fa-phone me-2"></i>(+01) 123 456 789</li>
+              <li><i class="fa-regular fa-envelope me-2"></i>info@hostelly.com</li>
+              <li><i class="fa-solid fa-location-dot me-2"></i>123 Street, City, Country</li>
+            </ul>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0 ">
+            <h6 class="mb-5 fs-4 footer--text_heading">Quick Links</h6>
+            <ul class="list-unstyled quick--links">
+              <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+              <li><a href="#" class="text-white text-decoration-none">About us</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Reservation</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Attractive Spots</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Latest Blogs</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Contact us</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div class="col-6 col-md-3 col-lg-2 mb-4 mb-lg-0">
+            <h6 class="mb-5 fs-4 footer--text_heading">Our Services</h6>
+            <ul class="list-unstyled quick--links">
+              <li><a href="#" class="text-white text-decoration-none">Room Service</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Food & Drinks</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Spa & Wellness</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Gym & Fitness</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Swimming Pool</a></li>
+              <li><a href="#" class="text-white text-decoration-none">Event Hosting</a></li>
+            </ul>
+          </div>
+
+          <!-- Subscribe -->
+          <div class="col-12 col-sm-6 col-lg-4 " style="max-width: 300px;">
+            <h6 class="mb-5 fs-4 footer--text_heading">Subscribe</h6>
+            <p class="mb-4">Get our exclusive offers</p>
+            <form class="d-flex flex-column flex-sm-row mb-4" style="max-width: 300px;">
+              <input type="email" class="form-control rounded-end-0 mb-2 mb-sm-0" placeholder="Email">
+              <button class="btn btn-fill rounded-start-0 rounded-end-2">→</button>
+            </form>
+            <div>
+              <a href="#" class="text-white me-2"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="text-white me-2"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="text-white me-2"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="text-white"><i class="fa-brands fa-google"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-width horizontal line -->
+        <hr class="border-light mx-0">
+
+        <!-- Footer Bottom Section -->
+        <div class="container-fluid px-3 py-1 px-md-5">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-center px-md-5 mx-md-5 ">
+            <p class="mb-2 mb-md-0 text-center text-md-start">&copy; 2025 Hostelly. All rights reserved.</p>
+
+            <ul class="d-flex flex-wrap justify-content-center list-unstyled gap-3 mb-0">
+              <li><a href="#home" class="btn text-white btn-sm px-3">Home</a></li>
+              <li><a href="#rooms" class="btn text-white btn-sm px-3">Rooms</a></li>
+              <li><a href="#about" class="btn text-white btn-sm px-3">About Us</a></li>
+              <li><a href="#services" class="btn text-white btn-sm px-3">Services</a></li>
+              <li><a href="#gallery" class="btn text-white btn-sm px-3">Gallery</a></li>
+              <li><a href="#contact" class="btn text-white btn-sm px-3">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox d-none" id="lightbox">
+      <button class="lightbox-close" onclick="closeLightbox()">
+        <i class="fas fa-times"></i>
+      </button>
+      <button class="lightbox-nav lightbox-prev" onclick="prevImage()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="w-100 h-100 d-flex align-items-center justify-content-center">
+        <img id="lightboxImage" src="" alt="" class="img-fluid" style="max-height: 80vh;">
+      </div>
+      <button class="lightbox-nav lightbox-next" onclick="nextImage()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <div class="lightbox-counter" id="lightboxCounter">1 / 4</div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="../js/navbar.js"></script>
+    <script>
+      // Room images for lightbox
+      const roomImages = [
+        "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "../images/luxury-room-2.jpg",
+        "../images/luxury-room1.jpg",
+
+        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+      ];
+
+      let currentImageIndex = 0;
+
+      // Lightbox functions
+      function openLightbox(index) {
+        currentImageIndex = index;
+        updateLightboxImage();
+        $('#lightbox').removeClass('d-none');
+        $('body').css('overflow', 'hidden');
+      }
+
+      function closeLightbox() {
+        $('#lightbox').addClass('d-none');
+        $('body').css('overflow', 'auto');
+      }
+
+      function prevImage() {
+        currentImageIndex = (currentImageIndex - 1 + roomImages.length) % roomImages.length;
+        updateLightboxImage();
+      }
+
+      function nextImage() {
+        currentImageIndex = (currentImageIndex + 1) % roomImages.length;
+        updateLightboxImage();
+      }
+
+      function updateLightboxImage() {
+        $('#lightboxImage').attr('src', roomImages[currentImageIndex]);
+        $('#lightboxCounter').text(`${currentImageIndex + 1} / ${roomImages.length}`);
+      }
+
+      // Booking form functions
+      function setGuests(count) {
+        $('#guestsCount').text(count + (count === 1 ? ' Guest' : ' Guests'));
+        $('#guestsDropdown').text(count + (count === 1 ? ' Guest' : ' Guests'));
+      }
+
+      // Date picker logic
+      $(document).ready(function () {
+        // Enable check-out when check-in is selected
+        $('#checkInDate').change(function () {
+          const checkInDate = new Date($(this).val());
+          if (checkInDate) {
+            const minCheckOutDate = new Date(checkInDate);
+            minCheckOutDate.setDate(minCheckOutDate.getDate() + 1);
+
+            $('#checkOutDate').prop('disabled', false);
+            $('#checkOutDate').attr('min', minCheckOutDate.toISOString().split('T')[0]);
+
+            // If check-out is before min date, reset it
+            const checkOutDate = new Date($('#checkOutDate').val());
+            if (checkOutDate && checkOutDate < minCheckOutDate) {
+              $('#checkOutDate').val('');
+            }
+          } else {
+            $('#checkOutDate').prop('disabled', true);
+            $('#checkOutDate').val('');
+          }
+          calculatePrice();
+        });
+
+        // Calculate price when dates change
+        $('#checkOutDate').change(function () {
+          calculatePrice();
+        });
+      });
+
+      function calculatePrice() {
+        const checkIn = $('#checkInDate').val();
+        const checkOut = $('#checkOutDate').val();
+
+        if (checkIn && checkOut) {
+          const start = new Date(checkIn);
+          const end = new Date(checkOut);
+          const diffTime = Math.abs(end - start);
+          const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+          const pricePerNight = 189;
+          const subtotal = pricePerNight * nights;
+          const tax = subtotal * 0.12;
+          const total = subtotal + tax;
+
+          $('#nightsCount').text(nights);
+          $('#subtotal').text(subtotal.toFixed(2));
+          $('#taxes').text(tax.toFixed(2));
+          $('#total').text(total.toFixed(2));
+
+          $('#priceCalculation').removeClass('d-none');
+        } else {
+          $('#priceCalculation').addClass('d-none');
+        }
+      }
+    </script>
+  </body>
+
+</html>
