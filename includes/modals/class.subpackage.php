@@ -5,7 +5,7 @@ class Subpackage extends DatabaseObject
 
     protected static $table_name = "tbl_package_sub";
     protected static $db_fields = array(
-        'id', 'slug', 'title', 'sub_title', 'detail', 'facility_title', 'feature', 'image', 'header_image', 'be_room_type', 'image2', 'image3', 'image4', 'content', 'number_room',
+        'id', 'slug', 'title', 'sub_title', 'detail', 'facility_title', 'feature', 'image', 'header_image', 'be_room_type', 'image2', 'image3', 'image4', 'content','content1', 'number_room',
         'extra_bed', 'currency', 'discount', 'people_qnty', 'onep_price', 'twop_price', 'threep_price', 'oneb_price', 'twob_price', 'threeb_price', 'short_title',
         'time', 'location', 'serve', 'meta_title', 'meta_keywords', 'meta_description', 'status', 'sortorder', 'added_date', 'modified_date', 'type', 'theatre_style',
         'class_room_style', 'shape', 'round_table', 'clusture', 'cocktail', 'seats', 'below_content', 'seminar', 'meeting', 'events', 'conference', 'catering', 'celebration',
@@ -25,6 +25,7 @@ class Subpackage extends DatabaseObject
     public $image3;
     public $image4;
     public $content;
+    public $content1;
     public $facility_title;
     public $number_room;
     public $extra_bed;

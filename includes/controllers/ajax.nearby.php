@@ -47,9 +47,10 @@
 			$record->modified_date = registered();
 			
 			$record->distance 		= $_REQUEST['distance'];
-			
-			
-			$checkDupliName=Nearby::checkDupliName($record->title);			
+			$record->opening_time 		= $_REQUEST['opening_time'];
+
+
+			$checkDupliName=Nearby::checkDupliName($record->title);
 			if($checkDupliName):
 				echo json_encode(array("action"=>"warning","message"=>"Articles Title Already Exists."));		
 				exit;		
@@ -95,6 +96,7 @@
 			$record->modified_date      = registered();
 
 			$record->distance 		= $_REQUEST['distance'];
+			$record->opening_time 		= $_REQUEST['opening_time'];
 
 			$db->begin();
 			if($record->save()):$db->commit();

@@ -78,7 +78,7 @@ RewriteRule ^blog/([a-zA-Z0-9-=]+)$ blog.php?slug=$1 [L]
 #RewriteRule ^subpackage/([a-zA-Z0-9-]+)$ subpkgdetail.php?slug=$1 [L]
 
 #RewriteRule ^rooms/page/([0-9]+)?$ room_list.php?pageno=$1 [L]
-#RewriteRule ^([a-zA-Z0-9-=]+)$ subpkgdetail.php?slug=$1 [L]
+RewriteRule ^([a-zA-Z0-9-=]+)/([a-zA-Z0-9-]+)$ subpkgdetail.php?slug1=$1&slug=$2 [L]
 #RewriteRule ^([a-zA-Z0-9-=]+)/?$ package.php [L]
 
 #For global page

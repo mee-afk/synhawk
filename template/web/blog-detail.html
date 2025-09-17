@@ -25,49 +25,8 @@
         border-bottom: 1px solid #dee2e6;
       }
 
-      .room-title {
-        font-size: 2.5rem;
-      }
-
-      @media (max-width: 767.98px) {
-        .room-title {
-          font-size: 2rem;
-        }
-      }
-
-      .room-feature {
-        color: #6c757d;
-      }
-
-      .room-feature i {
-        /*color: #fd7e14;*/
-        color: #dcb57e;
-        margin-right: 5px;
-      }
-
-      .room-gallery-main {
-        height: 400px;
-      }
-
-      .room-gallery-thumb {
-        height: 180px;
-      }
-
-      @media (max-width: 991.98px) {
-        .room-gallery-main {
-          height: 300px;
-        }
-
-        .room-gallery-thumb {
-          height: 140px;
-        }
-      }
-
-      .amenity-icon {
-        /*color: #fd7e14;*/
-        color: #dcb57e;
-        margin-right: 8px;
-      }
+      
+    
 
       .sticky-sidebar {
         position: sticky;
@@ -83,64 +42,6 @@
         transform: scale(1.075);
       }
 
-      .lightbox {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.9);
-        z-index: 1050;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .lightbox-nav {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        color: white;
-        background-color: rgba(0, 0, 0, 0.5);
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-      }
-
-      .lightbox-prev {
-        left: 20px;
-      }
-
-      .lightbox-next {
-        right: 20px;
-      }
-
-      .lightbox-close {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        color: white;
-        font-size: 1.5rem;
-        cursor: pointer;
-      }
-
-      .lightbox-counter {
-        position: absolute;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        color: white;
-      }
-
-      .related-room-img {
-        width: 120px;
-        height: 100%;
-        object-fit: cover;
-      }
     </style>
   </head>
 
@@ -298,41 +199,11 @@
 
             </div>
           </div>
-
-
-
-
-          <!-- Booking Form Column -->
+          <!-- Sidebar -->
           <div class="col-lg-4">
             <div class="card border-0 shadow-sm sticky-sidebar">
               <div class="card-body">
-                <!-- <h3 class="h4 fw-bold mb-4">Book This Room</h3>
-                <div class="mb-4">
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="h4 fw-bold">$189</span>
-                    <span class="text-muted">per night</span>
-                  </div>
-                  <hr>
-                </div> -->
                 <form>
-                  <!-- Date Selection -->
-                  <!-- <div class="sidebar-widget social-widget">
-                    <div class="widget-title text-center">
-                      <h4><i class="fa-solid fa-share-from-square me-2"></i> Share on Social Media</h4>
-                    </div>
-                    <ul class="social-links clearfix d-flex justify-content-center">
-                      <li> <a
-                          href="http://www.facebook.com/share.php?caption=interior-trends-for-this-season&description=In today’s world the interior style and style in home accessories is one of the most talked about topic. ~ Niva Shrestha (Engineer at Brihat Group)&u=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season&picture=https://mayurstay.com/brihatproperty/project/images/blog/yyZCK-Interior-Trends.webp/"
-                          class="" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
-                      <li><a
-                          href="https://twitter.com/share?url=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season/&text=यस सिजनको लागि आन्तरिक प्रवृत्तिहरू"
-                          class="" target="_blank"><i class="fab fa-twitter"></i></a></li>
-                      <li> <a
-                          href="https://www.linkedin.com/sharing/share-offsite/?url=https://mayurstay.com/brihatproperty/project/blog/interior-trends-for-this-season"
-                          class="" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                    </ul>
-                  </div> -->
-
                   <div class="sidebar-widget social-widget mt-4">
                     <div class="widget-title text-center mb-3">
                       <h4>
@@ -418,13 +289,6 @@
                       </div>
                     </div>
                   </div>
-
-
-
-
-                  <!-- Book Button -->
-                  <!-- <button type="submit" class="btn btn-fill w-100 py-2">Reserve Now</button>
-                  <p class="text-center text-muted small mt-3">You won't be charged yet</p> -->
                 </form>
               </div>
             </div>
@@ -516,22 +380,7 @@
       </div>
     </footer>
 
-    <!-- Lightbox -->
-    <div class="lightbox d-none" id="lightbox">
-      <button class="lightbox-close" onclick="closeLightbox()">
-        <i class="fas fa-times"></i>
-      </button>
-      <button class="lightbox-nav lightbox-prev" onclick="prevImage()">
-        <i class="fas fa-chevron-left"></i>
-      </button>
-      <div class="w-100 h-100 d-flex align-items-center justify-content-center">
-        <img id="lightboxImage" src="" alt="" class="img-fluid" style="max-height: 80vh;">
-      </div>
-      <button class="lightbox-nav lightbox-next" onclick="nextImage()">
-        <i class="fas fa-chevron-right"></i>
-      </button>
-      <div class="lightbox-counter" id="lightboxCounter">1 / 4</div>
-    </div>
+  
 
     <!-- Bootstrap JS and dependencies -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

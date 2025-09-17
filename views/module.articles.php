@@ -108,10 +108,10 @@ if (defined('INNER_PAGE') and isset($_REQUEST['slug'])) {
         // pr($rescontent);
         $content = !empty($rescontent[1]) ? $rescontent[1] : $rescontent[0];
 
-        $aboutdetail .= 
-        '<article class="custom-container py-md-5">
-                    '. $content.' 
-                  </article>';
+        $aboutdetail .= '
+
+                    '. $content.'
+        ';
 
     } else {
         redirect_to(BASE_URL);

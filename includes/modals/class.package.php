@@ -3,7 +3,7 @@ class Package extends DatabaseObject
 {
 
   protected static $table_name = "tbl_package";
-  protected static $db_fields = array('id', 'slug', 'image', 'header_image', 'bannertitle', 'banner_image', 'title', 'sub_title', 'status', 'sortorder', 'detail', 'content', 'content1', 'meta_title', 'meta_keywords', 'meta_description', 'type', 'added_date', 'modified_date');
+  protected static $db_fields = array('id', 'slug', 'image', 'header_image', 'bannertitle', 'banner_image', 'title', 'sub_title', 'status', 'sortorder', 'detail', 'home_content', 'content1','content', 'meta_title', 'meta_keywords', 'meta_description', 'type', 'added_date', 'modified_date');
 
   var $id;
   var $slug;
@@ -17,8 +17,9 @@ class Package extends DatabaseObject
   var $status;
   var $sortorder;
   var $detail;
-  var $content;
+  var $home_content;
   var $content1;
+  var $content;
   var $meta_title;
   var $meta_keywords;
   var $meta_description;
@@ -101,14 +102,14 @@ class Package extends DatabaseObject
       foreach ($pages as $pageRow):
         $chkChild  = Subpackage::getTotalSub($pageRow->type);
         $sel = ($Lsel == ($pageRow->slug)) ? 'selected' : '';
-        $result .= '<option value="' . $pageRow->slug . '" ' . $sel . '>&nbsp;&nbsp;' . $pageRow->title . '</option>';
+        $result .= '<option value="' . $pageRow->slug . '" ' . $sel . '>&nbsp;&nbsp; ' . $pageRow->title . '</option>';
 
         // Sub package list
         $subRec = Subpackage::getPackage_limit($pageRow->id);
         if ($subRec) {
           foreach ($subRec as $Nrow) {
-            $sel = ($Lsel == $Nrow->slug) ? 'selected' : '';
-            $result .= '<option value="' . $Nrow->slug . '" ' . $sel . '>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;' . $Nrow->title . '</option>';
+            $sel = ($Lsel ==  $pageRow->slug . '/' . $Nrow->slug) ? 'selected' : '';
+            $result .= '<option value="'. $pageRow->slug . '/' . $Nrow->slug . '" ' . $sel . '>&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp; ' . $Nrow->title . '</option>';
           }
         }
 

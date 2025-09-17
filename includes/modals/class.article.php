@@ -79,7 +79,7 @@ class Article extends DatabaseObject {
 		$result.='<optgroup label="Articles">';
 			foreach($pages as $pageRow):
 				$sel = ("".$Lsel==$pageRow->slug) ?'selected':'';
-				$result.='<option value="'.$pageRow->slug.'" '.$sel.'>&nbsp;&nbsp;'.$pageRow->title.'</option>';
+				$result.='<option value="'.$pageRow->slug.'" '.$sel.'>&nbsp;&nbsp; '.$pageRow->title.'</option>';
 			endforeach;
 		$result.='</optgroup>';	
 		endif;

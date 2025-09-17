@@ -18,11 +18,15 @@
         font-family: 'Georgia', serif;
       }
 
+      header{
+        height: 117px;
+      }
+
 
 
       .back-nav {
-        /* padding-top: 140px !important; */
-        padding-top: 88px !important;
+        /* padding-top: 140px !important; 
+        padding-top: 88px !important;*/
         background-color: #f8f9fa;
         border-bottom: 1px solid #dee2e6;
       }
@@ -35,6 +39,12 @@
         .room-title {
           font-size: 2rem;
         }
+      }
+      @media (min-width: 992px) {
+        .navbar-expand-lg .navbar-nav .nav-link {
+            padding-right: var(--bs-navbar-nav-link-padding-x);
+            padding-left: var(--bs-navbar-nav-link-padding-x);
+          }
       }
 
       .room-feature {
@@ -143,10 +153,22 @@
         height: 100%;
         object-fit: cover;
       }
+
+      .list-policies li::before {
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        content: "\f111"; /* fa-circle */
+        color: #ffc107;   /* warning color */
+        font-size: 0.5rem;
+        margin-right: 0.5rem;
+        display: inline-block;
+        transform: translateY(-1px); /* optional alignment tweak */
+      }
     </style>
   </head>
 
-  
+  <jcms:module:package-body />
+  <body>
     <!-- navbar section -->
     <jcms:module:header/>
 
@@ -192,110 +214,46 @@
     <script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
 
     <script src="assets/js/navbar.js"></script>
-    <script>
-      // Room images for lightbox
-      const roomImages = [
-        "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
-        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
-        "../images/luxury-room-2.jpg",
-        "../images/luxury-room1.jpg",
+    <!-- lightbox for room images -->
+  <script>
+    let currentRoomImageIndex = 0;
+    let currentRoomImages = [];
 
-        "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
-        "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
-      ];
+    function openLightbox(index, galleryId) {
+      // Only get images from the clicked gallery
+      currentRoomImages = Array.from(document.querySelectorAll(`[data-gallery="gl-${galleryId}"]`));
 
-      let currentImageIndex = 0;
+      currentRoomImageIndex = index;
+      updateLightboxImage();
 
-      // Lightbox functions
-      function openLightbox(index) {
-        currentImageIndex = index;
-        updateLightboxImage();
-        $('#lightbox').removeClass('d-none');
-        $('body').css('overflow', 'hidden');
-      }
+      $('#lightbox').removeClass('d-none');
+      $('body').css('overflow', 'hidden');
+    }
 
-      function closeLightbox() {
-        $('#lightbox').addClass('d-none');
-        $('body').css('overflow', 'auto');
-      }
+    function closeLightbox() {
+      $('#lightbox').addClass('d-none');
+      $('body').css('overflow', 'auto');
+    }
 
-      function prevImage() {
-        currentImageIndex = (currentImageIndex - 1 + roomImages.length) % roomImages.length;
-        updateLightboxImage();
-      }
+    function prevImage() {
+      currentRoomImageIndex = (currentRoomImageIndex - 1 + currentRoomImages.length) % currentRoomImages.length;
+      updateLightboxImage();
+    }
 
-      function nextImage() {
-        currentImageIndex = (currentImageIndex + 1) % roomImages.length;
-        updateLightboxImage();
-      }
+    function nextImage() {
+      currentRoomImageIndex = (currentRoomImageIndex + 1) % currentRoomImages.length;
+      updateLightboxImage();
+    }
 
-      function updateLightboxImage() {
-        $('#lightboxImage').attr('src', roomImages[currentImageIndex]);
-        $('#lightboxCounter').text(`${currentImageIndex + 1} / ${roomImages.length}`);
-      }
+    function updateLightboxImage() {
+      const currentImg = currentRoomImages[currentRoomImageIndex];
+      const imgSrc = currentImg.tagName === 'IMG' ? currentImg.src : currentImg.href;
 
-      // Booking form functions
-      function setGuests(count) {
-        $('#guestsCount').text(count + (count === 1 ? ' Guest' : ' Guests'));
-        $('#guestsDropdown').text(count + (count === 1 ? ' Guest' : ' Guests'));
-      }
+      $('#lightboxImage').attr('src', imgSrc);
+      $('#lightboxCounter').text(`${currentRoomImageIndex + 1} / ${currentRoomImages.length}`);
+    }
 
-      // Date picker logic
-      $(document).ready(function () {
-        // Enable check-out when check-in is selected
-        $('#checkInDate').change(function () {
-          const checkInDate = new Date($(this).val());
-          if (checkInDate) {
-            const minCheckOutDate = new Date(checkInDate);
-            minCheckOutDate.setDate(minCheckOutDate.getDate() + 1);
-
-            $('#checkOutDate').prop('disabled', false);
-            $('#checkOutDate').attr('min', minCheckOutDate.toISOString().split('T')[0]);
-
-            // If check-out is before min date, reset it
-            const checkOutDate = new Date($('#checkOutDate').val());
-            if (checkOutDate && checkOutDate < minCheckOutDate) {
-              $('#checkOutDate').val('');
-            }
-          } else {
-            $('#checkOutDate').prop('disabled', true);
-            $('#checkOutDate').val('');
-          }
-          calculatePrice();
-        });
-
-        // Calculate price when dates change
-        $('#checkOutDate').change(function () {
-          calculatePrice();
-        });
-      });
-
-      function calculatePrice() {
-        const checkIn = $('#checkInDate').val();
-        const checkOut = $('#checkOutDate').val();
-
-        if (checkIn && checkOut) {
-          const start = new Date(checkIn);
-          const end = new Date(checkOut);
-          const diffTime = Math.abs(end - start);
-          const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-          const pricePerNight = 189;
-          const subtotal = pricePerNight * nights;
-          const tax = subtotal * 0.12;
-          const total = subtotal + tax;
-
-          $('#nightsCount').text(nights);
-          $('#subtotal').text(subtotal.toFixed(2));
-          $('#taxes').text(tax.toFixed(2));
-          $('#total').text(total.toFixed(2));
-
-          $('#priceCalculation').removeClass('d-none');
-        } else {
-          $('#priceCalculation').addClass('d-none');
-        }
-      }
-    </script>
+  </script>
   </body>
 
 </html>

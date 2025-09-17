@@ -29,6 +29,7 @@ if (isset($_GET['page']) && $_GET['page'] == "blog" && isset($_GET['mode']) && $
                     <th>Title</th>
                     <th class="text-center">Blog Date</th>
                     <th class="text-center">Author</th>
+                    <th class="text-center">Featured Post</th>
                     <th class="text-center"><?php echo $GLOBALS['basic']['action']; ?></th>
                 </tr>
                 </thead>
@@ -48,6 +49,7 @@ if (isset($_GET['page']) && $_GET['page'] == "blog" && isset($_GET['mode']) && $
                         </td>
                         <td><?php echo date('F d, Y', strtotime($record->blog_date)); ?></td>
                         <td><?php echo $record->author; ?></td>
+                        <td><?php echo $record->featured ? 'Yes' : 'No'; ?></td>
                         <td class="text-center">
                             <?php
                             $statusImage = ($record->status == 1) ? "bg-green" : "bg-red";
@@ -158,25 +160,17 @@ $metadata = $metasql->fetch_object();
         $blogInfo = Blog::find_by_id($blogId);
         $status = ($blogInfo->status == 1) ? "checked" : " ";
         $unstatus = ($blogInfo->status == 0) ? "checked" : " ";
+        
+        $featured = $blogInfo->featured ?? 0; // default to 0 if not set
 
         $addtype = ($blogInfo->type == 1) ? "checked" : " ";
         $unaddtype = ($blogInfo->type == 0) ? "checked" : " ";
-
-
+    else:
+        $featured = 0; // default for new blog
     endif;
     ?>
     <h3>
-        <?php echo (isset($_GET['id'])) ? 'Edit Blog' : 'Add Blog'; 
-        if(isset($_GET['id']) && !empty($_GET['id'])):
-	$blogId = addslashes($_REQUEST['id']);
-	$blog = Blog::find_by_id($blogId);
-	$status    = ($blog->status==1)?"checked":"";
-	$unstatus  = ($blog->status==0)?"checked":"";
-	
-	$external = ($blog->linktype==1)?"checked":"";
-	$internal = ($blog->linktype==0)?"checked":"";
-endif;	
-?>
+        <?php echo (isset($_GET['id'])) ? 'Edit Blog' : 'Add Blog';?>
         <a class="loadingbar-demo btn medium bg-blue-alt float-right" href="javascript:void(0);"
            onClick="viewbloglist();">
     <span class="glyph-icon icon-separator">
@@ -339,6 +333,58 @@ endif;
                         </a>
                     </div>
                 </div>
+                <div class="form-row">
+                    <div class="form-label col-md-2">
+                        <label for="">
+                            Brief :
+                        </label>
+                    </div>
+                    <!-- article duration -->
+                   <div class="form-input col-md-6">
+                        <input placeholder="Blog Duration" class="col-md-6 " type="text"
+                               name="duration" id="duration"
+                               value="<?php echo !empty($blogInfo->duration) ? $blogInfo->duration : ""; ?>">
+                    </div>
+                </div>
+                <!-- featured selection -->
+                 <div class="form-row">
+                    <div class="form-label col-md-2">
+                        <label for="">
+                            Featured Post :
+                        </label>
+                    </div>
+                    <div class="form-checkbox-radio col-md-9">
+                        <!--<input type="radio" class="custom-radio" name="featured" id="check1"
+                               value="1" <?php echo (!empty($featured) && $featured == 1) ? $feature : 'checked'; ?>  onclick="featured_tag(1)">
+                        <label for="">Yes</label>
+                        <input type="radio" class="custom-radio" name="featured" id="check0"
+                               value="0" <?php echo (!empty($featured) && $featured == 0) ? $notfeature : 'checked'; ?> onclick="featured_tag(0)">
+                        <label for="">No</label>-->
+
+                        <input type="radio" class="custom-radio" name="featured" id="check1"
+                              value="1" <?php echo ($featured == 1) ? 'checked' : ''; ?> onclick="featured_tag(1)">
+                        <label for="check1">Yes</label>
+
+                        <input type="radio" class="custom-radio" name="featured" id="check0"
+                              value="0" <?php echo ($featured == 0) ? 'checked' : ''; ?> onclick="featured_tag(0)">
+                        <label for="check0">No</label>
+
+                    </div>
+                </div>
+
+                <div class="form-row" <?php echo ($featured == 1) ? '' : 'hide'; ?> id="featured_tag">
+                    <div class="form-label col-md-2">
+                        <label for="tag">
+                            Tag :
+                        </label>
+                    </div>
+                    <div class="form-input col-md-6">
+                        <input placeholder="Blog Tag" class="col-md-6 validate[required,length[0,200]]" type="text"
+                               name="tag" id="tag"
+                               value="<?php echo !empty($blogInfo->tag) ? $blogInfo->tag : ""; ?>">
+                    </div>
+                </div>
+
                 <div class="form-row">
                     <div class="form-label col-md-2">
                         <label for="">

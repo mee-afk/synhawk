@@ -1233,6 +1233,21 @@ if (isset($_GET['page']) && $_GET['page'] == "package" && isset($_GET['mode']) &
                         </a>
                     </div>
                 </div>
+
+                <!-- policies/ extra -->
+
+                <div class="form-row">
+                  <div class="form-label col-md-12">
+                    <label for="">
+                      Policies Content :
+                    </label>
+                    <textarea name="content1" id="content1"
+                      class="large-textarea"><?php echo !empty($subpackageInfo->content1) ? $subpackageInfo->content1 : ""; ?></textarea>
+                    <!-- <a class="btn medium bg-orange mrg5T" title="Read More" id="readMore" href="javascript:void(0);">
+                                  <span class="button-content">Read More</span>
+                              </a> -->
+                  </div>
+                </div>
                 
 
                 <div class="form-row">
@@ -1322,6 +1337,11 @@ if (isset($_GET['page']) && $_GET['page'] == "package" && isset($_GET['mode']) &
         var editor_arr = ["content","below_content"];
         create_editor(base_url, editor_arr);
     </script>
+    <script>
+    var base_url = "<?php echo ASSETS_PATH; ?>";
+    var editor_arr = ["content1"];
+    create_editor(base_url, editor_arr);
+  </script>
 
     <link href="<?php echo ASSETS_PATH; ?>uploadify/uploadify.css" rel="stylesheet" type="text/css"/>
     <script type="text/javascript" src="<?php echo ASSETS_PATH; ?>uploadify/jquery.uploadify.min.js"></script>

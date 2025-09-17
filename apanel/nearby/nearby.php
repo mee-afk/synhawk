@@ -341,6 +341,28 @@ $metadata = $metasql->fetch_object();
                             value="<?php echo !empty($articlesInfo->distance) ? $articlesInfo->distance : ""; ?>">
                     </div>
                 </div>
+                <!-- opening time -->
+                <div class="form-row">
+                    <div class="form-label col-md-2">
+                        <label for="">Opening time :</label>
+                    </div>
+                    <div class="form-input col-md-20">
+                        <input placeholder="Opening time"
+                            class="col-md-3 validate[required,length[0,200]]" type="text"
+                            name="opening_time" id="opening_time"
+                            value="<?php echo !empty($articlesInfo->opening_time) ? $articlesInfo->opening_time : ""; ?>">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-label col-md-12">
+                        <label for="">
+                            Content :
+                        </label>
+                        <textarea name="content" id="content"
+                                  class="large-textarea validate[required]"><?php echo !empty($articlesInfo->content) ? $articlesInfo->content : ""; ?></textarea>
+                            value="<?php echo !empty($articlesInfo->distance) ? $articlesInfo->distance : ""; ?>">
+                    </div>
+                </div>
                 <div class="form-row">
                     <div class="form-label col-md-12">
                         <label for="">

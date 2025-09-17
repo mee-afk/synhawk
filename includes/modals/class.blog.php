@@ -4,7 +4,7 @@ class Blog extends DatabaseObject
 {
 
     protected static $table_name = "tbl_blog";
-    protected static $db_fields = array('id', 'slug', 'title', 'author', 'brief', 'content', 'status', 'meta_keywords', 'meta_description', 'blog_date','linksrc','linktype', 'archive_date', 'sortorder', 'type', 'viewcount', 'added_date', 'image', 'source');
+    protected static $db_fields = array('id', 'slug', 'title', 'author', 'brief', 'content','duration' ,'status', 'meta_keywords', 'meta_description', 'blog_date','linksrc','linktype', 'archive_date', 'sortorder', 'type','featured','tag', 'viewcount', 'added_date', 'image', 'source');
 
     public $id;
     public $slug;
@@ -12,6 +12,7 @@ class Blog extends DatabaseObject
     public $author;
     public $brief;
     public $content;
+    public $duration;
     public $status;
     public $meta_keywords;
     public $meta_description;
@@ -21,6 +22,8 @@ class Blog extends DatabaseObject
     public $archive_date;
     public $sortorder;
     public $type;
+    public $featured;
+    public $tag;
     public $viewcount;
     public $added_date;
     public $image;
@@ -32,6 +35,16 @@ class Blog extends DatabaseObject
         global $db;
         $cond = !empty($limit) ? 'LIMIT ' . $limit : '';
         $sql = "SELECT id, slug, title, author, brief, image, blog_date, source, viewcount, linksrc, linktype FROM " . self::$table_name . " WHERE status='1' ORDER BY blog_date DESC $cond";
+        $result = self::find_by_sql($sql);
+        return $result;
+    }
+
+    //get featured blogs
+    public static function get_featured_blogs($limit = '')
+    {
+        global $db;
+        $cond = !empty($limit) ? 'LIMIT ' . $limit : '';
+        $sql = "SELECT id, slug, title, author, brief, image, blog_date, source, viewcount, linksrc, linktype FROM " . self::$table_name . " WHERE status='1' AND featured='1' ORDER BY blog_date DESC $cond";
         $result = self::find_by_sql($sql);
         return $result;
     }

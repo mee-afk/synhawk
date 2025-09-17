@@ -65,36 +65,54 @@ $jVars['module:testimonialList123'] = $result_last;
 $tstHtitle='';
 
 if(defined('HOME_PAGE')) {
-    $tstHtitle.='<section class="promo_full">
-    <div class="promo_full_wp">
-        <div>
-            <h3>What Guest say</h3>
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <div class="carousel_testimonials">';
+    $tstHtitle.='
+      <section class="py-5 my-5 testimonial text-center my-5">
+        <div class="container py-5 ">
+          <div class="py-5 pt-0">
+            <div class="welcome-text">
+            subheading</div>
+            <div class="hotel-name">
+              Testimonial Section </div>
+          </div>
+          <div class="owl-carousel owl-theme owl--testimonial">
+    ';
     $tstRec = Testimonial::get_alltestimonial();
     if(!empty($tstRec)) {        
         foreach($tstRec as $tstRow) {
-            $tstHtitle.='<div>
-                                <div class="box_overlay">
-                                    <div class="pic">
-                                        <figure><img src="'.IMAGE_PATH.'testimonial/'.$tstRow->image.'" alt="'.$tstRow->name.'" class="img-circle"></figure>
-                                        <h4>'.$tstRow->name.'</h4>
-                                    </div>
-                                    <div class="comment">
-                                       '.strip_tags($tstRow->content).'
-                                    </div>
-                                </div><!-- End box_overlay -->
-                            </div>';
+          // pr($tstRow);
+            $tstHtitle.='             
+              <div class="item bg-red text-center px-5">
+                <div class="reviews  ">
+                  <img width="300px"
+                    src="'.IMAGE_PATH.'testimonial/'.$tstRow->image.'" alt="'.$tstRow->name.'" class="mb-3 ">
+                </div>
+
+                <div class=" m-4 mx-auto px-5 d-flex flex-column justify-content-between align-items-center">
+                  <h5>Pavo Services is great </h5>
+                  <p class="m-4">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quo, exercitationem, libero
+                    eius hic saepe
+                    sed quidem ipsam culpa non alias excepturi. Totam, accusamus eos eveniet facilis ipsam, amet animi
+                    enim veniam rem temporibus, voluptatem odio maxime obcaecati ipsum atque blanditiis recusandae cumque.
+                    Rem pariatur a dolores dolorum vero in! Recusandae..</p>
+                    '.$tstRow->content.'
+                  <h5 class="m-4">'.$tstRow->name.' </h5>
+                  <div class="text-muted d-flex justify-content-center align-items-baseline m-4">
+                  <p class="me-3">via: <a href="'.$tstRow->linksrc.'" class="ms-1"><strong> '.$tstRow->via_type.'</strong></a></p>
+                  <p class="ms-3 me-2">Ratings: </p> '.render_stars($tstRow->rating).'
+                  <div> </div>
+                   
+                    
+                  </div>
+                  
+                </div>
+              </div>
+            ';
         }
-    $tstHtitle.='</div><!-- End carousel_testimonials -->
-                    </div><!-- End col-md-8 -->
-                </div><!-- End row -->
-            </div><!-- End container -->
-        </div><!-- End promo_full_wp -->
-    </div><!-- End promo_full -->
-    </section><!-- End section -->';
+    $tstHtitle.='
+          </div><!-- End promo_full_wp -->
+        </div><!-- End promo_full -->
+      </section><!-- End section -->
+    ';
  }
 }
 $jVars['module:testimonial-title'] = $tstHtitle;

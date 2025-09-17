@@ -5,7 +5,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const brand = document.querySelector(".navbar-brand");
 
   const path = window.location.pathname;
-  const isHome = path.endsWith("index.html") || path.endsWith("dining.html") || path.endsWith("halls.html") || path === "/" || path.endsWith("/your-folder/index.html") || path.endsWith("/your-folder/dining.html") || path.endsWith("/your-folder/halls.html");
+  // const isHome = path.endsWith("index.html") || path.endsWith("dining.html") || path.endsWith("halls.html") || path === "/" || path.endsWith("/your-folder/index.html") || path.endsWith("/your-folder/dining.html") || path.endsWith("/your-folder/halls.html");
+
+  const isHome = document.body.classList.contains("home-page");
 
   // Sticky navbar & color toggle logic
   if (isHome) {
@@ -15,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
         navbar.classList.remove("position-absolute", "navbar-transparent");
         header.classList.add("bg-white");
 
-        // if (togglerIcon) togglerIcon.style.color = "#000";
         if (togglerIcon) {
           togglerIcon.classList.remove("text-white");
           togglerIcon.classList.add("text-dark");
@@ -45,6 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // REMOVE OR COMMENT OUT THIS SECTION - it's overriding PHP's active classes
+  /*
   // Active nav-link highlighting logic
   const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
   navLinks.forEach(link => {
@@ -66,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       link.classList.remove("active");
     }
   });
+  */
 });
 
 $(document).on('click', function (event) {
@@ -77,3 +81,27 @@ $(document).on('click', function (event) {
     $('.navbar-toggler').trigger('click');
   }
 });
+
+
+
+/* scroll to top button */
+      // Get the button:
+      let mybutton = document.getElementById("myBtn");
+
+      // When the user scrolls down 20px from the top of the document, show the button
+      window.onscroll = function() {scrollFunction()};
+
+      function scrollFunction() {
+        if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+          mybutton.style.display = "<flex></flex>";
+        } else {
+          mybutton.style.display = "none";
+        }
+      }
+
+      // When the user clicks on the button, scroll to the top of the document
+      function topFunction() {
+        document.body.scrollTop = 0; // For Safari
+        document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+      }
+    

@@ -3,31 +3,62 @@ $reslgall = '';
 
 $gallRec = Gallery::getParentgallery(2);
 if (!empty($gallRec)) {
-foreach ($gallRec as $gallRow) {
-$childRec = GalleryImage::getGalleryImages($gallRow->id);
-if (!empty($childRec)) {
-$reslgall .= '';
-foreach ($childRec as $childRow) {
-$file_path = SITE_ROOT . 'images/gallery/galleryimages/' . $childRow->image;
-if (file_exists($file_path) and !empty($childRow->image)) {
-    $reslgall .= '
-    <div class="item"><img src="' . IMAGE_PATH . 'gallery/galleryimages/' . $childRow->image . '" alt="' . $childRow->title . '" class="img-fluid"></div>
-                    ';
-}
-}
-$reslgall .= '';
-}
-}
+  foreach ($gallRec as $gallRow) {
+    $childRec = GalleryImage::getGalleryImages($gallRow->id);
+    // pr($childRec);
+    if (!empty($childRec)) {
+     
+      $reslgall .= '';
+     
+      foreach ($childRec as $childRow) {
+     
+        $file_path = SITE_ROOT . 'images/gallery/galleryimages/' . $childRow->image;
+        if (file_exists($file_path) and !empty($childRow->image)) {
+          $reslgall .= '
+            <div class="gallery-slide-img">
+              <img src="' . IMAGE_PATH . 'gallery/galleryimages/' . $childRow->image . '" alt="' . $childRow->title . '">
+            </div>
+          ';
+        }
+      }
+     
+      $reslgall .= '';
+    }
+  }
 }
 
 $res_gallery = '
-               <div class="col-md-12">
-               <div class="owl-carousel owl-carousel-hall">
-                        '. $reslgall .'
+               <div class="gallery-slider justify-content-between overflow-hidden" id="gallerySlider">
+                      <!-- Slides will be dynamically inserted here -->
+                      '. $reslgall .'
+                  </div>
+
+                 <div class="slider-controls">
+                    <div class="slider-arrow prev-arrow">
+                        <i class="fas fa-chevron-left"></i>
                     </div>
+                    
+                    <div class="slider-dots" id="sliderDots">
+                        <!-- Dots will be dynamically inserted here -->
                     </div>
+                    
+                    <div class="slider-arrow next-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
                 
-                <!-- Gallery Ends -->';
+              
+
+               <div class="text-center mt-5">
+                 <a href="'.BASE_URL.'/gallery-list" class="view-all-btn text-decoration-none w-25 text-center">
+                          View Full Gallery  
+                        </a>
+               </div>
+
+                
+                <!-- Gallery Ends -->
+                
+                ';
 
 $jVars['module:galleryHome'] = $res_gallery;
 
@@ -113,20 +144,21 @@ if ($gallRectit) {
 
         $gallRec = GalleryImage::getGalleryImages($row->id);
         foreach ($gallRec as $row1) {
+            // pr($row);
             // pr($row1);
 
             $file_path = SITE_ROOT . 'images/gallery/galleryimages/' . $row1->image;
             if (file_exists($file_path) and !empty($row1->image)):
                 $thegal .= '
-                <div class="col-12 col-sm-6 col-lg-4 ' . $row->slug . ' gallery-item">
+                <div class="col-12 col-sm-6 col-lg-4 overflow-hidden gallery-item ' . $row->slug . ' ">
             <a href="' . IMAGE_PATH . 'gallery/galleryimages/' . $row1->image . '" class="glightbox" data-gallery="gallery">
-              <div class="position-relative overflow-hidden rounded room-card abt-img">
+              <div class="position-relative hover-scale overflow-hidden rounded room-card abt-img">
 
-                <img src="' . IMAGE_PATH . 'gallery/galleryimages/' . $row1->image . '" alt="' . $row1->title . '" class="img-fluid w-100 h-100 object-cover ">
+                <img src="' . IMAGE_PATH . 'gallery/galleryimages/' . $row1->image . '" alt="' . $row1->title . '" class="img-fluid hover-scale w-100 h-100 object-cover ">
 
                 <div class="room-overlay text-white p-4">
                   <h6 class="mb-0">' . $row1->title . '</h6>
-                  <small class=" position-absolute bottom-0 pb-5 ps-5 ">$120 / night</small>
+                  <!--<small class=" position-absolute bottom-0 pb-5 ps-5 ">$120 / night</small>-->
                 </div>
               </div>
             </a>

@@ -266,16 +266,35 @@ function linkTypeSelect(Re){
 	if(Re == 1) {		
 		$('#linkPage_chosen').removeClass("hide");
 		($('#linksrc').val() == '') ? $('#linksrc').val("http://www.") : null ;	
-}
-else{		
-		$('#linkPage_chosen').addClass("hide");
-			
-}
+  }
+  else{		
+      $('#linkPage_chosen').addClass("hide");
+      $('#linksrc').val("");
+        
+  }
 }
 $(document).ready(function(){	
 	$('#linkPage').change(function(){
 		$('#linksrc').val($(this).val());
 	});
+});
+
+function featured_tag(Re){
+	if(Re == 1) {		
+		$('#featured_tag').removeClass("hide");
+		
+  }
+  else{		
+      $('#featured_tag').addClass("hide");
+      $('#tag').val("");
+        
+  }
+}
+
+$(document).ready(function() {
+    // Run on page load based on the checked radio
+    const featuredVal = $('input[name="featured"]:checked').val();
+    featured_tag(featuredVal);
 });
 
 /***************************************** View blog Lists *******************************************/

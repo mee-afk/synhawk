@@ -96,50 +96,143 @@ $current_url = $_SERVER["REQUEST_URI"];
 $data = explode('/', $current_url);
 
 if ($menuRec):
+  
+    // $result .= '<ul class="navbar-nav menu-navbar-nav">';
+    // foreach ($menuRec as $menuRow):
+    //     $linkActive = $PlinkActive = '';
+    //     $tot = strlen(SITE_FOLDER) + 2;
+    //     $data = substr($_SERVER['REQUEST_URI'], $tot);
+
+    //     // Mark active menu item
+    //     if (!empty($data)):
+    //         $linkActive = ($menuRow->linksrc == $data) ? " active" : "";
+    //         $parentInfo = Menu::find_by_linksrc($data);
+    //         if ($parentInfo):
+    //             $PlinkActive = ($menuRow->id == $parentInfo->parentOf) ? " active" : "";
+    //         endif;
+    //     endif;
+
+    //     $menusubRec = Menu::getMenuByParent($menuRow->id, 1); // children
+    //     $hasDropdown = !empty($menusubRec);
+
+    //     // li classes
+    //     $liClass = "nav-item";
+    //     if ($hasDropdown) $liClass .= " dropdown";
+    //     if ($linkActive || $PlinkActive) $liClass .= $linkActive . $PlinkActive;
+
+    //     $result .= '<li class="'.$liClass.'">';
+
+    //     // main link
+    //     $aClass = "nav-link";
+    //     $toggleAttr = '';
+    //     if ($hasDropdown) {
+    //         $aClass .= " dropdown-toggle";
+    //         $toggleAttr = ' data-bs-toggle="dropdown" role="button" aria-expanded="false"';
+    //     }
+    //     $result .= '<a href="'.($menuRow->linktype == 0 ? BASE_URL.$menuRow->linksrc : $menuRow->linksrc).'" class="'.$aClass.'"'.$toggleAttr.'>'
+    //                 .$menuRow->name.'</a>';
+
+    //     // submenu
+    //     if ($hasDropdown):
+    //         $result .= '<ul class="dropdown-menu">';
+    //         foreach ($menusubRec as $menusubRow):
+    //             $result .= '<li>';
+    //             $result .= '<a href="'.($menusubRow->linktype == 0 ? BASE_URL.$menusubRow->linksrc : $menusubRow->linksrc).'" class="dropdown-item">'
+    //                         .$menusubRow->name.'</a>';
+    //             $result .= '</li>';
+    //             // pr($menusubRow);
+    //         endforeach;
+    //         $result .= '</ul>';
+    //     endif;
+
+    //     $result .= '</li>';
+    // endforeach;
+    // $result .= '</ul>';
+
     $result .= '<ul class="navbar-nav menu-navbar-nav">';
     foreach ($menuRec as $menuRow):
+      
         $linkActive = $PlinkActive = '';
         $tot = strlen(SITE_FOLDER) + 2;
         $data = substr($_SERVER['REQUEST_URI'], $tot);
 
-        // Mark active menu item
         if (!empty($data)):
             $linkActive = ($menuRow->linksrc == $data) ? " active" : "";
+            
             $parentInfo = Menu::find_by_linksrc($data);
             if ($parentInfo):
                 $PlinkActive = ($menuRow->id == $parentInfo->parentOf) ? " active" : "";
             endif;
+            elseif ($data == '' && ($menuRow->linksrc == BASE_URL || $menuRow->linksrc == "home")):
+                $linkActive = " active";
         endif;
 
-        $menusubRec = Menu::getMenuByParent($menuRow->id, 1); // children
+        $menusubRec = Menu::getMenuByParent($menuRow->id, 1);
         $hasDropdown = !empty($menusubRec);
 
-        // li classes
-        $liClass = "nav-item";
-        if ($hasDropdown) $liClass .= " dropdown";
-        if ($linkActive || $PlinkActive) $liClass .= $linkActive . $PlinkActive;
+        // $liClass = "nav-item";  
+        // // $liClass = "nav-item d-flex align-items-center";
+        // if ($hasDropdown) $liClass .= " dropdown";
+        // if ($linkActive || $PlinkActive) $liClass .= $linkActive . $PlinkActive;
 
-        $result .= '<li class="'.$liClass.'">';
+        // $result .= '<li class="' . $liClass . '">';
 
-        // main link
-        $aClass = "nav-link";
-        $toggleAttr = '';
+        // // Main link
+        // $result .= '<a href="' . ($menuRow->linktype == 0 ? BASE_URL . $menuRow->linksrc : $menuRow->linksrc) . '" class=" nav-link ">'
+        //             . $menuRow->name .
+        //           '</a>';
+
+        // $liClass = "nav-item d-flex align-items-center";
+        // if ($hasDropdown) $liClass .= " dropdown";
+        // if ($linkActive || $PlinkActive) $liClass .= " active"; // Combined active class
+
+        // $result .= '<li class="' . $liClass . '">';
+
+        // // Main link - add active class if either direct match or parent match
+        // $activeClass = ($linkActive || $PlinkActive) ? " active" : "";
+        // $result .= '<a href="' . ($menuRow->linktype == 0 ? BASE_URL . $menuRow->linksrc : $menuRow->linksrc) .
+        //             '" class="nav-link' . $activeClass . '">' . $menuRow->name . '</a>';
+
+      $liClass = "nav-item d-flex align-items-center";
+      if ($hasDropdown) $liClass .= " dropdown";
+      // Removed active class from li element
+
+      $result .= '<li class="' . $liClass . '">';
+
+      // Main link - add active class if either direct match or parent match
+      $activeClass = ($linkActive || $PlinkActive) ? " active" : "";
+      $result .= '<a href="' . ($menuRow->linktype == 0 ? BASE_URL . $menuRow->linksrc : $menuRow->linksrc) .
+                  '" class="nav-link' . $activeClass . '">' . $menuRow->name . '</a>';
+
+
+      //   $liClass = "nav-item";  
+      // if ($hasDropdown) $liClass .= " dropdown";  // keep dropdown class on li
+
+      // $result .= '<li class="' . $liClass . '">';
+
+      // // Main link with active class
+      // $linkClass = "nav-link";
+      // if ($linkActive || $PlinkActive) $linkClass .= $linkActive . $PlinkActive;
+
+      // $result .= '<a href="' . ($menuRow->linktype == 0 ? BASE_URL . $menuRow->linksrc : $menuRow->linksrc) .
+      //           '" class="' . $linkClass . '">' . $menuRow->name . '</a>';
+
+        // Dropdown toggle (beside menu)
         if ($hasDropdown) {
-            $aClass .= " dropdown-toggle";
-            $toggleAttr = ' data-bs-toggle="dropdown" role="button" aria-expanded="false"';
+            $result .= '
+                <a href="#" class="nav-link dropdown-toggle-icon ps-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>';
         }
-        $result .= '<a href="'.($menuRow->linktype == 0 ? BASE_URL.$menuRow->linksrc : $menuRow->linksrc).'" class="'.$aClass.'"'.$toggleAttr.'>'
-                    .$menuRow->name.'</a>';
 
-        // submenu
+        // Submenu
         if ($hasDropdown):
             $result .= '<ul class="dropdown-menu">';
             foreach ($menusubRec as $menusubRow):
                 $result .= '<li>';
-                $result .= '<a href="'.($menusubRow->linktype == 0 ? BASE_URL.$menusubRow->linksrc : $menusubRow->linksrc).'" class="dropdown-item">'
-                            .$menusubRow->name.'</a>';
+                $result .= '<a href="' . ($menusubRow->linktype == 0 ? BASE_URL . $menusubRow->linksrc : $menusubRow->linksrc) . '" class="dropdown-item">'
+                            . $menusubRow->name . '</a>';
                 $result .= '</li>';
-                // pr($menusubRow);
             endforeach;
             $result .= '</ul>';
         endif;
@@ -147,6 +240,9 @@ if ($menuRec):
         $result .= '</li>';
     endforeach;
     $result .= '</ul>';
+
+   
+
 endif;
 
 $jVars['module:navbar-menu'] = $result;

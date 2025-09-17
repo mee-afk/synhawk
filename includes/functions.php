@@ -1,4 +1,23 @@
 <?php
+
+//rating stars
+function render_stars($rating) {
+    $output = '';
+    $maxStars = 5;
+
+    for ($i = 1; $i <= $maxStars; $i++) {
+        if ($i <= $rating) {
+            $output .= '<i class="fa fa-star me-2" style="color:#ec994b;"></i>'; // filled star
+        } else {
+            $output .= '<i class="fa fa-star-o me-2" style="color:#ec994b;"></i>'; // empty star
+        }
+    }
+
+    return $output;
+}
+
+
+
 date_default_timezone_set("Asia/Kathmandu"); 
 //changes dd/mm/yyyy to yyyy-mm-dd
 function getDateFormat($date=""){

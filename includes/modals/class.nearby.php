@@ -2,7 +2,7 @@
 class Nearby extends DatabaseObject {
 
 	protected static $table_name = "tbl_nearby";
-	protected static $db_fields = array('id', 'parent_id', 'slug', 'title', 'sub_title', 'linksrc', 'linktype', 'content', 'status','google_embeded', 'sortorder', 'meta_title', 'meta_keywords', 'meta_description', 'type', 'added_date', 'modified_date','homepage', 'image', 'distance');
+	protected static $db_fields = array('id', 'parent_id', 'slug', 'title', 'sub_title', 'linksrc', 'linktype', 'content', 'status','google_embeded', 'sortorder', 'meta_title', 'meta_keywords', 'meta_description', 'type', 'added_date', 'modified_date','homepage', 'image', 'distance','opening_time');
 	
 	public $id;
 	public $parent_id;
@@ -24,7 +24,8 @@ class Nearby extends DatabaseObject {
 	public $homepage;
 	public $image;	
 	public $distance;	
-	
+	public $opening_time;	
+
 	public static function checkDupliName($title='') {
 		global $db;
 		$query = $db->query("SELECT title FROM ".self::$table_name." WHERE title='$title' LIMIT 1");

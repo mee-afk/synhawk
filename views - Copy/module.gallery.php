@@ -1,31 +1,37 @@
 <?php
 $reslgall = '';
 
-$gallRec = Gallery::getParentgallery(2);
+$gallRec = Gallery::getParentgallery();
+pr($gallRec);
 if (!empty($gallRec)) {
-foreach ($gallRec as $gallRow) {
-$childRec = GalleryImage::getGalleryImages($gallRow->id);
-if (!empty($childRec)) {
-$reslgall .= '';
-foreach ($childRec as $childRow) {
-$file_path = SITE_ROOT . 'images/gallery/galleryimages/' . $childRow->image;
-if (file_exists($file_path) and !empty($childRow->image)) {
-    $reslgall .= '
-    <div class="item"><img src="' . IMAGE_PATH . 'gallery/galleryimages/' . $childRow->image . '" alt="' . $childRow->title . '" class="img-fluid"></div>
-                    ';
-}
-}
-$reslgall .= '';
-}
-}
+  foreach ($gallRec as $gallRow) {
+    $childRec = GalleryImage::getGalleryImages($gallRow->id);
+    if (!empty($childRec)) {
+      $reslgall .= '';
+      foreach ($childRec as $childRow) {
+        pr($childRec);
+        $file_path = SITE_ROOT . 'images/gallery/galleryimages/' .  $childRow->image;
+        if (file_exists($file_path) and !empty($childRow->image)) {
+          $reslgall .= '
+        
+          <div class="gallery-slide-img">
+              <img src="' . IMAGE_PATH . 'gallery/galleryimages/' . $childRow->image . '" alt="' . $childRow->title . '">
+          </div>
+                          ';
+        }
+      }
+      $reslgall .= '';
+    }
+  }
 }
 
 $res_gallery = '
-               <div class="col-md-12">
-               <div class="owl-carousel owl-carousel-hall">
-                        '. $reslgall .'
-                    </div>
-                    </div>
+               
+
+                    <div class="gallery-slider justify-content-between overflow-hidden" id="gallerySlider">
+                      <!-- Slides will be dynamically inserted here -->
+                      '. $reslgall .'
+                  </div>
                 
                 <!-- Gallery Ends -->';
 

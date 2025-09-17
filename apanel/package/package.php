@@ -248,24 +248,23 @@ if (isset($_GET['page']) && $_GET['page'] == "package" && isset($_GET['mode']) &
                     </div>
                 </div> -->
 
-
-
-        <div class="form-row">
-          <div class="form-label col-md-12">
-            <label for="">
-              Content :
-            </label>
-            <textarea name="content" id="content"
-              class="large-textarea validate[required]"><?php echo !empty($packageInfo->content) ? $packageInfo->content : ""; ?></textarea>
-            <!-- <a class="btn medium bg-orange mrg5T" title="Read More" id="readMore" href="javascript:void(0);">
+          <!-- home page content -->
+         <?php if ($packageInfo->type != 1) {  ?>
+          <div class="form-row">
+            <div class="form-label col-md-12">
+              <label for="">
+                Home Content :
+              </label>
+              <textarea name="home_content" id="content0"
+                class="large-textarea validate[required]"><?php echo !empty($packageInfo->home_content) ? $packageInfo->home_content : ""; ?></textarea>
+              <!-- <a class="btn medium bg-orange mrg5T" title="Read More" id="readMore" href="javascript:void(0);">
                             <span class="button-content">Read More</span>
                         </a> -->
+            </div>
           </div>
-        </div>
+        <?php } ?>
 
-
-
-        <?php if ($packageInfo->type != 1) {  ?>
+         <?php if ($packageInfo->type != 1) {  ?>
           <div class="form-row">
             <div class="form-label col-md-12">
               <label for="">
@@ -279,6 +278,23 @@ if (isset($_GET['page']) && $_GET['page'] == "package" && isset($_GET['mode']) &
             </div>
           </div>
         <?php } ?>
+
+        <div class="form-row">
+          <div class="form-label col-md-12">
+            <label for="">
+              Content :
+            </label>
+            <textarea name="content" id="content2"
+              class="large-textarea validate[required]"><?php echo !empty($packageInfo->content) ? $packageInfo->content : ""; ?></textarea>
+            <!-- <a class="btn medium bg-orange mrg5T" title="Read More" id="readMore" href="javascript:void(0);">
+                            <span class="button-content">Read More</span>
+                        </a> -->
+          </div>
+        </div>
+
+
+
+       
         <div class="form-row">
           <div class="form-label col-md-2">
             <label for="">
@@ -378,12 +394,17 @@ if (isset($_GET['page']) && $_GET['page'] == "package" && isset($_GET['mode']) &
 
   <script>
     var base_url = "<?php echo ASSETS_PATH; ?>";
-    var editor_arr = ["content"];
+    var editor_arr = ["content0"];
     create_editor(base_url, editor_arr);
   </script>
   <script>
     var base_url = "<?php echo ASSETS_PATH; ?>";
     var editor_arr = ["content1"];
+    create_editor(base_url, editor_arr);
+  </script>
+  <script>
+    var base_url = "<?php echo ASSETS_PATH; ?>";
+    var editor_arr = ["content2"];
     create_editor(base_url, editor_arr);
   </script>
   <script type="text/javascript" src="<?php echo ASSETS_PATH; ?>uploadify/jquery.uploadify.min.js"></script>

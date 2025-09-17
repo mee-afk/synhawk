@@ -33,8 +33,9 @@ switch ($action) {
     $Package->title        = $_REQUEST['title'];
     $Package->bannertitle        =  !empty($_REQUEST['bannertitle']) ? $_REQUEST['bannertitle'] : '';
     $Package->sub_title      = $_REQUEST['sub_title'];
-    $Package->content     = $_REQUEST['content'];
+    $Package->home_content     = !empty($_REQUEST['home_content']) ? $_REQUEST['home_content'] : '';
     $Package->content1     =  !empty($_REQUEST['content1']) ? $_REQUEST['content1'] : '';
+    $Package->content     =  !empty($_REQUEST['content']) ? $_REQUEST['content'] : '';
     $Package->type     = $_REQUEST['type'];
     $Package->meta_title    = $_REQUEST['meta_title'];
     $Package->meta_keywords    = $_REQUEST['meta_keywords'];
@@ -86,8 +87,9 @@ switch ($action) {
     $Package->title    = $_REQUEST['title'];
     $Package->bannertitle        = !empty($_REQUEST['bannertitle']) ? $_REQUEST['bannertitle'] : '';
     $Package->sub_title = $_REQUEST['sub_title'];
-    $Package->content  = $_REQUEST['content'];
+    $Package->home_content  = !empty($_REQUEST['home_content']) ? $_REQUEST['home_content'] : '';
     $Package->content1  = !empty($_REQUEST['content1']) ? $_REQUEST['content1'] : '';
+    $Package->content  = !empty($_REQUEST['content']) ? $_REQUEST['content'] : '';
     $Package->status   = $_REQUEST['status'];
     $Package->type     = $_REQUEST['type'];
     $Package->meta_title    = $_REQUEST['meta_title'];
@@ -225,6 +227,7 @@ switch ($action) {
     $record->image       = !empty($_REQUEST['imageArrayname']) ? serialize(array_values(array_filter($_REQUEST['imageArrayname']))) : '';
     $record->feature    = serialize($newArr);
     $record->content     = $_REQUEST['content'];
+    $record->content1     = !empty($_REQUEST['content1']) ? $_REQUEST['content1'] : '';
     $record->status      = $_REQUEST['status'];
     $record->number_room    = !empty($_REQUEST['number_room']) ? $_REQUEST['number_room'] : '';
     $record->currency     = !empty($_REQUEST['currency']) ? $_REQUEST['currency'] : '';
@@ -326,6 +329,7 @@ switch ($action) {
     $record->image       = !empty($_REQUEST['imageArrayname']) ? serialize(array_values(array_filter($_REQUEST['imageArrayname']))) : '';
     $record->feature    = serialize($newArr);
     $record->content     = $_REQUEST['content'];
+    $record->content1     = !empty($_REQUEST['content1']) ? $_REQUEST['content1'] : '';
     $record->status      = $_REQUEST['status'];
     $record->number_room    = !empty($_REQUEST['number_room']) ? $_REQUEST['number_room'] : '';
     $record->currency     = !empty($_REQUEST['currency']) ? $_REQUEST['currency'] : '';

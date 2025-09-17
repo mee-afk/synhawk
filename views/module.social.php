@@ -34,8 +34,14 @@ if (!empty($socialRec)) {
 */
 $ressl = '';
 if (!empty($socialRec)) {
-    foreach ($socialRec as $socialRow) {
-        $ressl .= ' <a href="' . $socialRow->linksrc . '" target="_blank" rel="noreferrer"><i class="fa ' . $socialRow->image . '"></i></a>';
+  // pr($socialRec);
+  foreach ($socialRec as $socialRow) {
+      $image=$socialRow->image;
+      if(!empty($image)) {
+        $ressl .= '<li> <a href="' . $socialRow->linksrc . '" target="_blank" rel="noreferrer"><img src="'.IMAGE_PATH.'social/' . $socialRow->image . '"/></a></li>';
+      }else{
+        $ressl .= '<li> <a href="' . $socialRow->linksrc . '" target="_blank" rel="noreferrer"><i class="' . $socialRow->icon . '  py-1 fs-5"></i></a></li>';
+      }
     }
 }
 

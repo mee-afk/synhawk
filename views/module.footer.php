@@ -32,17 +32,22 @@ foreach($rooms as $room){
 }
 }
 if(!empty($siteRegulars->whatsapp_a)){
-$whatsapp='
-<div class="whats_app">
-        <a href="https://wa.me/'.$siteRegulars->whatsapp_a.'" target="_blank" class="whatsapp" rel="noreferrer">
-            <img src="'.BASE_URL.'template/web/image/whatsapp.png" class="whatsapp_img" alt="whatsapp">
-        </a>
-    </div>';
+  $whatsapp='
+  <div class="whats_app">
+          <a href="https://wa.me/'.$siteRegulars->whatsapp_a.'" target="_blank" class="whatsapp" rel="noreferrer">
+              <img src="template/web/images/whatsapp.png" class="whatsapp_img" alt="whatsapp">
+          </a>
+      </div>
+  ';
 }   
 else{
     $whatsapp='';
 }
 $footer = '
+
+
+
+'.$whatsapp.'
 
 <footer class="footer-section">
   <div class="custom-container">
@@ -108,6 +113,11 @@ $jVars['module:footer-booking'] = $footer;
 
 
 $myfooter ='
+'.$whatsapp.'
+
+<!-- scroll to top button -->
+<button onclick="topFunction()" id="myBtn" title="Go to top">Top<i class="fas fa-arrow-up ms-1"></i></button>
+
  <!-- footer section -->
     <footer class="bg-dark text-white pt-5 pb-3">
       <div class="container-fluid px-3 px-md-5">

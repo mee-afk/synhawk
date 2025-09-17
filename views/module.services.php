@@ -209,7 +209,7 @@ if (defined('FACILITY_PAGE')) {
                     $imglink = IMAGE_PATH . 'services/' . $img[0];
                     $facility .= ' 
                      <div class="col-xl-2 col-md-3 col-5 col-sm-4 facilities-grow d-flex flex-column justify-content-center gap-2 facilities_bg_color align-items-center text-center">
-          <img width="50" src="' . $imglink . '" alt="'. $recRow->title .'" class="img-fluid">
+          <img width="80" src="' . $imglink . '" alt="'. $recRow->title .'" class="img-fluid">
           <span>' . $recRow->title . '</span>
         </div>
 
@@ -237,11 +237,13 @@ $rescont = '';
 $rescont .= '';
 
 $rescont_final='';
-    $subpkgRec = services::getservice_list('',2);    
+    $subpkgRec = services::getservice_list('',2);   
+    // pr($subpkgRec); 
     if (defined('SERVICES_PAGE')) {
     if (!empty($subpkgRec)) {
         $rescont .= '';
         foreach ($subpkgRec as $k => $v) {
+          pr($k);
             $img = unserialize($v->image);
             $file_path = SITE_ROOT . 'images/services/' . $img[0];
             if (file_exists($file_path) && $img[0] != NULL) {
@@ -294,13 +296,13 @@ $rescont_final='';
         $rescont .= '';
 
     }
-$rescont_final = '
-<section class="relative lines-deco">
-<div class="container">
-                '. $rescont .'
-                </div>
-          </section>
-                ';
+    $rescont_final = '
+    <section class="relative lines-deco">
+    <div class="container">
+                    '. $rescont .'
+                    </div>
+              </section>
+                    ';
     }
     if (defined('HOME_PAGE')) {
         $subpkgRec = services::getservice_list('',2);   
@@ -311,14 +313,28 @@ $rescont_final = '
                 if (file_exists($file_path) && $img[0] != NULL) {
                     $imglink = IMAGE_PATH . 'services/' . $img[0];
                      $linkTarget = ($subpkgR->linktype == 1) ? ' target="_blank" ' : '';
-                $linksrc = ($subpkgR->linktype == 1) ? $subpkgR->linksrc : BASE_URL.$subpkgR->linksrc;
+                    $linksrc = ($subpkgR->linktype == 1) ? $subpkgR->linksrc : BASE_URL.$subpkgR->linksrc;
                     $rescont_final.='   
-                    <div class="swiper-slide">
-          <figure class="figure w-100">
-            <img src="'.$imglink.'" alt="'.$subpkgR->title. '">
-            <figcaption><a href="'.$linksrc.'" '.$linkTarget. ' class="text-decoration-none text-black"><h4 class="sub_title">'.$subpkgR->title.'</h4></a></figcaption>
-          </figure>
-        </div>';
+                    <div class="col-xl-2 col-md-3 col-5 col-sm-4 facilities-grow d-flex flex-column justify-content-center gap-2 facilities_bg_color align-items-center text-center">         
+                      <img src="'.$imglink.'" alt="'.$subpkgR->title. '" width="80">
+                      <figcaption><a href="'.$linksrc.'" '.$linkTarget. ' class="text-decoration-none text-black"><span class="sub_title">'.$subpkgR->title.'</span></a></figcaption>
+                    </div>
+                ';
+                }else{
+                  $rescont_final.='
+                    <div class="mad-col">
+                                <!--================ Icon Box ================-->
+                                <article class="mad-icon-box">
+                                span class="' . $recRow->icon . '"></span>
+                                    <div class="mad-icon-box-content">
+                                        <h6 class="mad-icon-box-title">
+                                        ' . $recRow->title . '
+                                        </h6>
+                                    </div>
+                                </article>
+                                <!--================ End of Icon Box ================-->
+                            </div>
+                  ';
                 }
 
             }

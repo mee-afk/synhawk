@@ -20,6 +20,9 @@
 			$record->author 	= $_REQUEST['author'];	
 			$record->brief 		= $_REQUEST['brief'];		
 			$record->content	= $_REQUEST['content'];
+			$record->duration	= !empty($_REQUEST['duration']) ? $_REQUEST['duration'] : '';
+			$record->featured	= $_REQUEST['featured'];
+			$record->tag	= $_REQUEST['tag'];
 			$record->linksrc 		= $_REQUEST['linksrc'];
 			$record->linktype 		= $_REQUEST['linktype'];
 			// $record->type 		= $_REQUEST['type'];			
@@ -54,6 +57,9 @@
 			$record->author 	= $_REQUEST['author'];	
 			$record->brief 		= $_REQUEST['brief'];		
 			$record->content	= $_REQUEST['content'];
+			$record->duration	=!empty($_REQUEST['duration']) ? $_REQUEST['duration'] : '';
+			$record->featured	= $_REQUEST['featured'];
+			$record->tag	= $_REQUEST['tag'];
 			$record->linksrc 		= $_REQUEST['linksrc'];
 			$record->linktype 		= $_REQUEST['linktype'];
 			// $record->type 		= $_REQUEST['type'];
